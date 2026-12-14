@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ExternalLink, RotateCw } from 'lucide-react'
 
 import { Button } from '#/shared/components/ui/button'
+import { Skeleton } from '#/shared/components/ui/skeleton'
 
 import type { MarketplaceStats, SuggestedPrice } from '../marketplace.model'
 import {
@@ -50,9 +51,9 @@ export const MarketplaceSectionView = ({
   if (isLoading) {
     return (
       <MarketplaceShell>
-        <span className="h-5 w-52 rounded-(--radius) bg-muted" />
-        <span className="h-5.5 w-60 rounded-full bg-muted" />
-        <span className="h-5 w-40 rounded-(--radius) bg-muted" />
+        <Skeleton className="h-5 w-52" />
+        <Skeleton className="h-5.5 w-60 rounded-full" />
+        <Skeleton className="h-5 w-40" />
       </MarketplaceShell>
     )
   }

@@ -8,11 +8,11 @@ import {
 import { formatDateAdded } from '#/shared/utils/list-meta'
 import { DiscRow } from '#/features/collection/components/DiscRow'
 import { MarketplaceSection } from '#/features/marketplace/components/MarketplaceSection'
-import { GrooveLoader } from '#/shared/components/brand/GrooveLoader'
 import { CoverArt } from '#/shared/components/CoverArt'
 import { CoverGlow } from '#/shared/components/CoverGlow'
 import { DiscogsAttribution } from '#/shared/components/DiscogsAttribution'
 import { RecordHeading } from '#/shared/components/RecordHeading'
+import { RecordScreenSkeleton } from '#/shared/components/RecordScreenSkeleton'
 import { SheetCover } from '#/shared/components/SheetCover'
 import { Button } from '#/shared/components/ui/button'
 import { Dialog, DialogContent } from '#/shared/components/ui/dialog'
@@ -48,7 +48,7 @@ type RecordScreenActions =
   React.ReactNode | ((close: () => void) => React.ReactNode)
 
 interface RecordScreenProps {
-  /** Undefined while the record is being prepared: the screen shows a loader */
+  /** Undefined while the record is being prepared: the screen shows a skeleton */
   record: RecordScreenRecord | undefined
   /** Runs once the screen has finished closing */
   onClose: () => void
@@ -167,9 +167,7 @@ export const RecordScreen = ({
       />
     </>
   ) : (
-    <div className="flex justify-center py-8">
-      <GrooveLoader size={32} />
-    </div>
+    <RecordScreenSkeleton />
   )
 
   if (isMobile) {

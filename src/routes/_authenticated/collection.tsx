@@ -5,6 +5,7 @@ import {
   isPersistedListSort,
 } from '#/features/collection/collection.queries'
 import { CollectionPage } from '#/features/collection/components/CollectionPage'
+import { ListPageSkeleton } from '#/shared/components/ListPageSkeleton'
 import { hasFilters, listFilterSchema } from '#/shared/utils/list-filter'
 import { listSortSchema, resolveListSort } from '#/shared/utils/list-sort'
 
@@ -27,6 +28,7 @@ export const Route = createFileRoute('/_authenticated/collection')({
       : queryClient.prefetchInfiniteQuery(
           collectionQueryOptions(deps.listSort),
         ),
+  pendingComponent: () => <ListPageSkeleton title="Collection" />,
   component: () => <Collection />,
 })
 

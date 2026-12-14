@@ -8,6 +8,7 @@ import { z } from 'zod'
 
 import { StackScanner } from '#/features/scan/components/StackScanner'
 import { RecordList } from '#/shared/components/RecordList'
+import { RecordListSkeleton } from '#/shared/components/RecordListSkeleton'
 import { Button } from '#/shared/components/ui/button'
 import { Chip, ChipRow } from '#/shared/components/ui/chip'
 import { Input } from '#/shared/components/ui/input'
@@ -17,6 +18,7 @@ import { useDebounce } from '#/shared/hooks/use-debounce'
 import { ArtistCard } from '#/features/search/components/ArtistCard'
 import { MasterCard } from '#/features/search/components/MasterCard'
 import { VersionRow } from '#/features/search/components/VersionRow'
+import { VersionListSkeleton } from '#/features/search/components/VersionListSkeleton'
 import { DiscogsAttribution } from '#/shared/components/DiscogsAttribution'
 import {
   discogsArtistUrl,
@@ -280,7 +282,7 @@ function ArtistList({ q, onArtistClick }: ArtistListProps) {
   }
 
   if (isFetching && artists.length === 0) {
-    return <p className="text-muted-foreground">Searching…</p>
+    return <RecordListSkeleton withMeta={false} />
   }
 
   if (artists.length === 0) {
@@ -407,7 +409,7 @@ function DiscographyList({
   )
 
   if (isClassifiedPending) {
-    return <p className="text-muted-foreground">Loading discography…</p>
+    return <RecordListSkeleton />
   }
 
   const items =
@@ -445,7 +447,7 @@ function DiscographyList({
       </ChipRow>
 
       {activeQuery.isPending ? (
-        <p className="text-muted-foreground">Loading discography…</p>
+        <RecordListSkeleton />
       ) : items.length === 0 ? (
         <p className="text-muted-foreground">No releases found.</p>
       ) : (
@@ -510,7 +512,7 @@ function MastersList({ q, onMasterClick }: MastersListProps) {
   }
 
   if (isFetching && masters.length === 0) {
-    return <p className="text-muted-foreground">Searching…</p>
+    return <RecordListSkeleton withArtist />
   }
 
   if (masters.length === 0) {
@@ -546,7 +548,7 @@ function VersionsList({ masterId }: VersionsListProps) {
   )
 
   if (isFetching && versions.length === 0) {
-    return <p className="text-muted-foreground">Loading versions…</p>
+    return <VersionListSkeleton />
   }
 
   if (versions.length === 0) {

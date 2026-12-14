@@ -6,6 +6,7 @@ import {
   newestFirstWantlistQueryOptions,
   wantlistQueryOptions,
 } from '#/features/wantlist/wantlist.queries'
+import { ListPageSkeleton } from '#/shared/components/ListPageSkeleton'
 import { hasFilters, listFilterSchema } from '#/shared/utils/list-filter'
 import { listSortSchema, resolveListSort } from '#/shared/utils/list-sort'
 
@@ -27,6 +28,7 @@ export const Route = createFileRoute('/_authenticated/wantlist')({
       wantlistQueryOptions(deps.listSort),
     )
   },
+  pendingComponent: () => <ListPageSkeleton title="Wantlist" />,
   component: () => <Wantlist />,
 })
 
