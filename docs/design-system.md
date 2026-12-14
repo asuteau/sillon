@@ -7,6 +7,7 @@ What shipped, and why. The source of truth is the code; this doc points at it.
 - Icons: `src/shared/components/icons/`
 - shadcn primitives: `src/shared/components/ui/`
 - Specimens the decisions were made from (open in a browser): `docs/brand/specimens/`
+- Overview of every primitive, light and dark, mobile and desktop frames, with a hit-area overlay (flags controls under 44px): `pnpm design-system` (`scripts/design-system/`). Renders the real components, so it can't drift
 
 ---
 
@@ -350,6 +351,7 @@ Sillon's own loading screen (app shell, cold start) does follow the theme and us
 - Bottom sheets: `Drawer` (vaul); 14px top corners.
 - Screens: `Page` wraps every screen's content (the landing page excepted): `max-w-270`, 16px gutters, `24px` below the Header on mobile, `40px` from `sm`. Set it there, never per route.
 - Focus: a 2px `--foreground` outline on every control, both themes.
+- **Touch targets**: on `pointer: coarse` (the `coarse:` variant in `styles.css`, never viewport width) every pressable grows to 44px: Button `default` and `icon` 44, `lg` 48, `sm` and `icon-sm` 40 (dense rows only), Chip `min-h-11`, Input 44, BottomNav tabs 44×44 with 24px icons. Icons inside a Button go 16 → 20px: leave the icon unsized so Button's rule applies. Desktop pointers keep the compact sizes. Check with `pnpm design-system` under touch emulation: the overlay flags anything under 44px.
 
 ---
 

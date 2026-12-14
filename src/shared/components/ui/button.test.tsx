@@ -4,16 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import { Button, buttonVariants } from './button'
 
-const SIZES = [
-  'default',
-  'xs',
-  'sm',
-  'lg',
-  'icon',
-  'icon-xs',
-  'icon-sm',
-  'icon-lg',
-] as const
+const SIZES = ['default', 'sm', 'lg', 'icon', 'icon-sm', 'icon-lg'] as const
 
 const VARIANTS = [
   'default',

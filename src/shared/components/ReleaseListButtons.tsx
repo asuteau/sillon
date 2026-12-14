@@ -30,11 +30,7 @@ export const ReleaseListButtons = ({
       disabled={isCollectionPending}
       onClick={onCollectionToggle}
     >
-      {inCollection ? (
-        <Check className="size-4" />
-      ) : (
-        <CollectionIcon className="size-4" />
-      )}
+      {inCollection ? <Check /> : <CollectionIcon />}
       {inCollection ? 'Owned' : 'Collection'}
     </Button>
 
@@ -43,11 +39,7 @@ export const ReleaseListButtons = ({
       disabled={isWantlistPending}
       onClick={onWantlistToggle}
     >
-      {inWantlist ? (
-        <Check className="size-4" />
-      ) : (
-        <WantlistIcon className="size-4" />
-      )}
+      {inWantlist ? <Check /> : <WantlistIcon />}
       {inWantlist ? 'Wanted' : 'Wantlist'}
     </Button>
   </div>
