@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { collectionValueQueryOptions } from '#/features/collection/collection.queries'
+import { PortraitPending } from '#/features/portrait/components/PortraitPending'
 import { PortraitPage } from '#/features/portrait/components/PortraitPage'
 import { profileQueryOptions } from '#/features/profile/profile.queries'
 import { Page } from '#/shared/components/Page'
@@ -12,6 +13,7 @@ export const Route = createFileRoute('/_authenticated/portrait')({
     void queryClient.prefetchQuery(collectionValueQueryOptions(user.username))
     return queryClient.ensureQueryData(profileQueryOptions(user.username))
   },
+  pendingComponent: PortraitPending,
   component: () => <Portrait />,
 })
 

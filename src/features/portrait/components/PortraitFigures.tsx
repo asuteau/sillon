@@ -1,6 +1,8 @@
+import { Skeleton } from '#/shared/components/ui/skeleton'
+
 // undefined = still loading
 interface PortraitFiguresProps {
-  recordCount: string
+  recordCount: string | undefined
   estimatedValue: string | undefined
   valueRange: string | undefined
 }
@@ -34,7 +36,7 @@ const Figure = ({ label, value, hint }: FigureProps) => (
     <dt className="type-caps text-[11px] text-muted-foreground">{label}</dt>
     <dd className="m-0 flex flex-col items-center gap-0.5">
       {value === undefined ? (
-        <span className="h-7 w-16 rounded-(--radius) bg-muted" />
+        <Skeleton className="h-7 w-16" />
       ) : (
         // Counts are catalogue data; set large here as the headline
         <span className="type-catalogue text-2xl leading-7 font-medium text-foreground">

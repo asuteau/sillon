@@ -1,4 +1,5 @@
 import { recentAdditionsQueryOptions } from '#/features/collection/collection.queries'
+import { HomePending } from '#/features/collection/components/HomePending'
 import { RandomPickPrompt } from '#/features/collection/components/RandomPickPrompt'
 import { RecentAdditions } from '#/features/collection/components/RecentAdditions'
 import { LandingPage } from '#/features/landing/components/LandingPage'
@@ -14,8 +15,14 @@ export const Route = createFileRoute('/')({
     if (!user || typeof window === 'undefined') return null
     return queryClient.prefetchInfiniteQuery(recentAdditionsQueryOptions)
   },
+  pendingComponent: () => <AppPending />,
   component: App,
 })
+
+const AppPending = () => {
+  const { user } = Route.useRouteContext()
+  return user ? <HomePending username={user.username} /> : null
+}
 
 function App() {
   const { user } = Route.useRouteContext()

@@ -102,7 +102,7 @@ export const PortraitPageView = ({
   )
 }
 
-const PortraitTitle = () => (
+export const PortraitTitle = () => (
   <h1 className="type-display mb-6 text-4xl text-foreground">Portrait</h1>
 )
 
