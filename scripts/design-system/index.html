@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sillon — design system overview</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #1b1b1a;
+        color: #ebeae7;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        align-items: center;
+        padding: 10px 16px;
+        background: #0e0e0d;
+        border-bottom: 1px solid #333;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 8px 0 0;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+      legend {
+        float: left;
+        margin-right: 6px;
+        color: #8b8a87;
+      }
+      label {
+        cursor: pointer;
+        padding: 4px 10px;
+        border: 1px solid #444;
+        border-radius: 99px;
+      }
+      label:has(input:checked) {
+        background: #ebeae7;
+        color: #0e0e0d;
+        border-color: #ebeae7;
+      }
+      input[type='radio'],
+      input[type='checkbox'] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      label:has(input:focus-visible) {
+        outline: 2px solid #ebeae7;
+        outline-offset: 2px;
+      }
+      main {
+        display: flex;
+        gap: 24px;
+        justify-content: safe center;
+        align-items: flex-start;
+        padding: 24px 16px;
+        overflow-x: auto;
+      }
+      figure {
+        margin: 0;
+        flex: none;
+      }
+      figcaption {
+        margin-bottom: 6px;
+        color: #8b8a87;
+        text-align: center;
+      }
+      iframe {
+        display: block;
+        height: calc(100vh - 120px);
+        border: 1px solid #333;
+        background: #fff;
+      }
+      small {
+        color: #8b8a87;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sillon design system</h1>
+      <fieldset id="size">
+        <legend>Frame</legend>
+        <label
+          ><input type="radio" name="size" value="390" checked />Mobile
+          390</label
+        >
+        <label
+          ><input type="radio" name="size" value="1280" />Desktop 1280</label
+        >
+        <label><input type="radio" name="size" value="both" />Both</label>
+      </fieldset>
+      <fieldset id="theme">
+        <legend>Theme</legend>
+        <label
+          ><input type="radio" name="theme" value="both" checked />Light +
+          dark</label
+        >
+        <label><input type="radio" name="theme" value="light" />Light</label>
+        <label><input type="radio" name="theme" value="dark" />Dark</label>
+      </fieldset>
+      <fieldset>
+        <legend>Sizes</legend>
+        <label
+          ><input type="checkbox" id="measure" checked />Outline hit areas, flag
+          under 44px</label
+        >
+      </fieldset>
+      <small
+        >Each frame is a real iframe: breakpoints, safe widths and themes are
+        the app's.</small
+      >
+    </header>
+    <main id="frames"></main>
+    <script>
+      const frames = document.getElementById('frames')
+      const val = (name) =>
+        document.querySelector(`input[name=${name}]:checked`).value
+      function render() {
+        const size = val('size'),
+          theme = val('theme')
+        const widths = size === 'both' ? [390, 1280] : [Number(size)]
+        const themes = theme === 'both' ? ['light', 'dark'] : [theme]
+        const measure = document.getElementById('measure').checked ? 1 : 0
+        frames.replaceChildren(
+          ...widths.flatMap((w) =>
+            themes.map((t) => {
+              const fig = document.createElement('figure')
+              const cap = document.createElement('figcaption')
+              cap.textContent = `${w}px · ${t}`
+              const f = document.createElement('iframe')
+              f.width = w
+              f.src = `/scripts/design-system/specimen.html?theme=${t}&measure=${measure}`
+              fig.append(cap, f)
+              return fig
+            }),
+          ),
+        )
+      }
+      document
+        .querySelectorAll('input')
+        .forEach((i) => i.addEventListener('change', render))
+      render()
+    </script>
+  </body>
+</html>

@@ -7,6 +7,7 @@ What shipped, and why. The source of truth is the code; this doc points at it.
 - Icons: `src/shared/components/icons/`
 - shadcn primitives: `src/shared/components/ui/`
 - Specimens the decisions were made from (open in a browser): `docs/brand/specimens/`
+- Overview of every primitive, light and dark, mobile and desktop frames, with a hit-area overlay (flags controls under 44px): `pnpm design-system` (`scripts/design-system/`). Renders the real components, so it can't drift
 
 ---
 
