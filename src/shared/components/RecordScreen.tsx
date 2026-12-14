@@ -52,6 +52,8 @@ interface RecordScreenProps {
   record: RecordScreenRecord | undefined
   /** Runs once the screen has finished closing */
   onClose: () => void
+  /** Runs as closing starts, while the Cover flies back to its sleeve */
+  onClosing?: () => void
   actions: RecordScreenActions
 }
 
@@ -138,6 +140,7 @@ const RecordScreenContent = ({
 export const RecordScreen = ({
   record,
   onClose,
+  onClosing,
   actions,
 }: RecordScreenProps) => {
   const isMobile = useIsMobile()
@@ -147,7 +150,10 @@ export const RecordScreen = ({
   const [firstId] = useState(record?.id)
 
   const handleOpenChange = (next: boolean) => {
-    if (!next) flyBack()
+    if (!next) {
+      flyBack()
+      onClosing?.()
+    }
     onOpenChange(next)
   }
 

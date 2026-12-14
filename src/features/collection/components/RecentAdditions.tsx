@@ -20,6 +20,7 @@ export const RecentAdditions = ({
   username,
 }: RecentAdditionsProps) => {
   const [selected, setSelected] = useState<CollectionRelease | null>(null)
+  const [isClosing, setIsClosing] = useState(false)
   const removeFromCollection = useRemoveFromCollection()
 
   const heading = (
@@ -57,7 +58,12 @@ export const RecentAdditions = ({
   return (
     <section>
       {heading}
-      <SleevePull records={records} isOpen={!!selected} onOpen={setSelected} />
+      <SleevePull
+        records={records}
+        isOpen={!!selected}
+        isClosing={isClosing}
+        onOpen={setSelected}
+      />
       <DiscogsAttribution
         href={discogsCollectionUrl(username)}
         className="mt-4"
@@ -66,7 +72,11 @@ export const RecentAdditions = ({
       {selected && (
         <RecordScreen
           record={selected}
-          onClose={() => setSelected(null)}
+          onClosing={() => setIsClosing(true)}
+          onClose={() => {
+            setSelected(null)
+            setIsClosing(false)
+          }}
           actions={
             <RemoveAction
               label="Remove from collection"
