@@ -18,7 +18,7 @@ import { recordCredits } from '#/shared/utils/artist-name'
 import { releaseCoverKey } from '#/shared/utils/cover-key'
 import { setCoverOrigin } from '#/shared/utils/cover-transition'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 
 const coverInput = (record: CollectionRelease) => {
   const { basic_information: info } = record
@@ -178,26 +178,26 @@ interface SleevePullProps {
   records: CollectionRelease[]
   /** The centred record's screen is open: its disc stays tucked */
   isOpen: boolean
+  /** It is closing: the Cover is flying back, the disc comes out once it lands */
+  isClosing?: boolean
   onOpen: (record: CollectionRelease) => void
 }
 
 // Signature 3 — Sleeve pull: a strip of sleeves; the centred sleeve and its
 // disc part around the centre as it settles. See design system §5.
-export const SleevePull = ({ records, isOpen, onOpen }: SleevePullProps) => {
+export const SleevePull = ({
+  records,
+  isOpen,
+  isClosing = false,
+  onOpen,
+}: SleevePullProps) => {
   const ids = useMemo(() => records.map((r) => r.instance_id), [records])
   const { stripRef, slideRef, centred, glideTo } = useSleevePull(ids)
   const centredRecord = records.at(centred) ?? records[0]
-  // Back from the record screen, the disc waits for the Cover to land; after
-  // a removal there is no flight back, so the next record's disc comes out
-  const [openedId, setOpenedId] = useState<number | null>(null)
-  if (isOpen && openedId !== centredRecord.instance_id)
-    setOpenedId(centredRecord.instance_id)
-  // Opens pulled out, the skeleton's pose, so nothing moves as it fades in
-  const tuck = isOpen
-    ? 'in'
-    : openedId === centredRecord.instance_id
-      ? 'returning'
-      : 'out'
+  // Opens pulled out, the skeleton's pose, so nothing moves as it fades in.
+  // Closing: the disc waits for the Cover's flight back, then comes out while
+  // the screen finishes fading
+  const tuck = isClosing ? 'returning' : isOpen ? 'in' : 'out'
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const delta =

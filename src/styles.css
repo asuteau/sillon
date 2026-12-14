@@ -857,7 +857,7 @@
   --pull-tuck: 1;
 }
 
-/* Back from the record screen: out once the Cover has landed */
+/* Closing the record screen: out as the Cover lands (its 280ms flight back) */
 .sleeve-pull-strip[data-tuck='returning'] {
   transition-delay: 280ms;
 }
