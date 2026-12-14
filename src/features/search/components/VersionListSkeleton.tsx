@@ -18,8 +18,8 @@ export const VersionListSkeleton = ({
           <Skeleton className="h-3.5 w-40 max-w-full" />
         </span>
         <span className="flex shrink-0 items-center gap-2">
-          <Skeleton className="h-8 coarse:h-10 w-8 sm:w-28 rounded-full" />
-          <Skeleton className="h-8 coarse:h-10 w-8 sm:w-24 rounded-full" />
+          <Skeleton className="h-7 coarse:h-10 w-9.5 coarse:w-10.5 sm:w-28 rounded-full" />
+          <Skeleton className="h-7 coarse:h-10 w-9.5 coarse:w-10.5 sm:w-24 rounded-full" />
         </span>
       </li>
     ))}
