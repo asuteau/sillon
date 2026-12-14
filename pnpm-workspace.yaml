@@ -1,0 +1,5 @@
+onlyBuiltDependencies:
+  - esbuild
+  - lightningcss
+overrides:
+  seroval: ^1.6.3
