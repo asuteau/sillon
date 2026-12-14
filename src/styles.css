@@ -3,6 +3,8 @@
 @import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
+/* Touch screens: controls grow to the 44px minimum; desktop pointers keep compact sizes */
+@custom-variant coarse (@media (pointer: coarse));
 @plugin "@tailwindcss/typography";
 
 /* Fonts — self-hosted variable woff2 (OFL), see public/fonts/ */

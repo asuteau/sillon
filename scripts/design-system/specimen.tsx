@@ -84,8 +84,8 @@ const VARIANTS = [
   'link',
   'lacquer',
 ] as const
-const TEXT_SIZES = ['xs', 'sm', 'default', 'lg'] as const
-const ICON_SIZES = ['icon-xs', 'icon-sm', 'icon', 'icon-lg'] as const
+const TEXT_SIZES = ['sm', 'default', 'lg'] as const
+const ICON_SIZES = ['icon-sm', 'icon', 'icon-lg'] as const
 
 const COLOURS = [
   'background',

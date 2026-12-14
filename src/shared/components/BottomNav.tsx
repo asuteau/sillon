@@ -11,7 +11,7 @@ import { WantlistIcon } from '#/shared/components/icons/WantlistIcon'
 
 // Active state from the router's data-status; only the active tab shows its label
 const TAB_CLASSES =
-  'group/tab flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground no-underline transition-colors duration-160 ease-fade hover:text-foreground data-[status=active]:bg-muted data-[status=active]:font-semibold data-[status=active]:text-foreground'
+  'group/tab flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 coarse:min-h-11 coarse:min-w-11 text-sm font-medium text-muted-foreground no-underline transition-colors duration-160 ease-fade hover:text-foreground data-[status=active]:bg-muted data-[status=active]:font-semibold data-[status=active]:text-foreground'
 const TAB_LABEL_CLASSES = 'hidden group-data-[status=active]/tab:inline'
 
 export const BottomNav = () => {
@@ -36,23 +36,23 @@ export const BottomNav = () => {
           activeOptions={{ includeHash: true }}
           className={TAB_CLASSES}
         >
-          <HomeIcon className="size-4" />
+          <HomeIcon className="size-4 coarse:size-6" />
           <span className={TAB_LABEL_CLASSES}>Home</span>
         </Link>
         {user && (
           <>
             {/* Same order as the Header nav */}
             <Link to="/search" className={TAB_CLASSES}>
-              <SearchIcon className="size-4" />
+              <SearchIcon className="size-4 coarse:size-6" />
               <span className={TAB_LABEL_CLASSES}>Search</span>
             </Link>
             <Link to="/collection" className={TAB_CLASSES}>
-              <CollectionIcon className="size-4" />
+              <CollectionIcon className="size-4 coarse:size-6" />
               <span className={TAB_LABEL_CLASSES}>Collection</span>
               <CountBadge count={collectionCount} />
             </Link>
             <Link to="/wantlist" className={TAB_CLASSES}>
-              <WantlistIcon className="size-4" />
+              <WantlistIcon className="size-4 coarse:size-6" />
               <span className={TAB_LABEL_CLASSES}>Wantlist</span>
               <CountBadge count={wantlistCount} />
             </Link>
@@ -67,7 +67,7 @@ export const BottomNav = () => {
             activeOptions={{ includeHash: true }}
             className={TAB_CLASSES}
           >
-            <Info className="size-4" />
+            <Info className="size-4 coarse:size-6" />
             <span className={TAB_LABEL_CLASSES}>About</span>
           </Link>
         )}

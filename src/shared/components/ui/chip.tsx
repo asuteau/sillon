@@ -13,7 +13,7 @@ export const Chip = ({ active = false, className, ...props }: ChipProps) => (
     data-slot="chip"
     aria-pressed={active}
     className={cn(
-      'flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-160 ease-fade focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
+      'flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1.5 coarse:min-h-11 text-sm font-medium whitespace-nowrap transition-colors duration-160 ease-fade focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
       active
         ? 'border-foreground bg-foreground text-background'
         : 'border-border text-muted-foreground hover:text-foreground',
