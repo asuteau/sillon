@@ -287,7 +287,6 @@ const FilterSection = <TValue extends string | number>({
       {isCapped && (
         <Button
           variant="link"
-          size="sm"
           className="self-start px-0"
           onClick={() => setShowsAll(true)}
         >

@@ -113,7 +113,6 @@ const HeroStage = ({ framing }: HeroStageProps) => {
         hasEnded && (
           <Button
             variant="outline"
-            size="sm"
             onClick={replay}
             className="absolute right-4 bottom-3 animate-in bg-background/70 fade-in sm:right-6 sm:bottom-5"
           >

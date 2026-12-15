@@ -148,12 +148,7 @@ function Search() {
   return (
     <Page className="pb-24">
       {backLabel ? (
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleBack}
-          className="mb-6 -ml-2"
-        >
+        <Button variant="ghost" onClick={handleBack} className="mb-6 -ml-2">
           <ArrowLeft />
           {backLabel}
         </Button>

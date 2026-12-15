@@ -78,7 +78,10 @@ export const Header = () => {
           {user ? (
             <Link
               to="/portrait"
-              className={buttonVariants({ variant: 'outline', size: 'sm' })}
+              className={buttonVariants({
+                variant: 'outline',
+                size: 'default',
+              })}
               aria-label="Your portrait"
             >
               <PortraitIcon />
@@ -86,7 +89,10 @@ export const Header = () => {
           ) : (
             <a
               href="/auth/login"
-              className={buttonVariants({ variant: 'default', size: 'sm' })}
+              className={buttonVariants({
+                variant: 'default',
+                size: 'default',
+              })}
             >
               Connect with Discogs
             </a>

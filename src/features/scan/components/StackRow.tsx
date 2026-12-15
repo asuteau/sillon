@@ -5,6 +5,7 @@ import {
   RecordRow,
 } from '#/shared/components/RecordList'
 import { releaseCoverKey } from '#/shared/utils/cover-key'
+import { Badge } from '#/shared/components/ui/badge'
 import { Chip } from '#/shared/components/ui/chip'
 import { cn } from '#/shared/utils/cn'
 
@@ -40,9 +41,7 @@ const releaseCover = (release: ReleaseMatch) => (
 )
 
 const Mark = ({ children }: { children: React.ReactNode }) => (
-  <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-    {children}
-  </span>
+  <Badge variant="muted">{children}</Badge>
 )
 
 interface StackRowProps {
@@ -103,7 +102,8 @@ export const StackRow = ({
         <Chip
           onClick={onRetry}
           disabled={isCommitting}
-          className="shrink-0 px-2.5 py-1 text-xs"
+          size="sm"
+          className="shrink-0"
         >
           Retry
         </Chip>
@@ -113,7 +113,8 @@ export const StackRow = ({
         <Chip
           active={!isLeftOut}
           onClick={onToggleIncluded}
-          className="shrink-0 px-2.5 py-1 text-xs"
+          size="sm"
+          className="shrink-0"
         >
           {isLeftOut ? 'Add anyway' : 'Adding'}
         </Chip>

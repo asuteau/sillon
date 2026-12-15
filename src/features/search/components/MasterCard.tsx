@@ -7,11 +7,8 @@ import {
   RECORD_ROW_MEDIA_CLASSES,
   RecordRow,
 } from '#/shared/components/RecordList'
+import { Badge } from '#/shared/components/ui/badge'
 import { masterCoverKey } from '#/shared/utils/cover-key'
-
-// Record-like mark → round
-const BADGE_CLASSES =
-  'flex size-5 items-center justify-center rounded-full bg-foreground text-background'
 
 interface MasterCardProps {
   master: Master
@@ -52,14 +49,22 @@ export const MasterCard = ({
           hasBadges && (
             <span className="flex shrink-0 items-center gap-1">
               {master.inCollection && (
-                <span className={BADGE_CLASSES} title="In your collection">
+                <Badge
+                  variant="secondary"
+                  className="w-5 px-0"
+                  title="In your collection"
+                >
                   <CollectionIcon className="size-3" />
-                </span>
+                </Badge>
               )}
               {master.inWantlist && (
-                <span className={BADGE_CLASSES} title="On your wantlist">
+                <Badge
+                  variant="secondary"
+                  className="w-5 px-0"
+                  title="On your wantlist"
+                >
                   <WantlistIcon className="size-3" />
-                </span>
+                </Badge>
               )}
             </span>
           )

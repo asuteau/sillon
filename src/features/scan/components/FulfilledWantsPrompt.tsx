@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useMatch } from '@tanstack/react-router'
-import { Check } from 'lucide-react'
 
 import { FulfilledWantIcon } from '#/shared/components/icons/FulfilledWantIcon'
 import { Button } from '#/shared/components/ui/button'
-import { cn } from '#/shared/utils/cn'
+import { Checkbox } from '#/shared/components/ui/checkbox'
 
 import { removeStackWant } from '../scan.api'
 import { patchListsAfterWantsRemoved } from '../scan.queries'
@@ -95,24 +94,12 @@ export const FulfilledWantsPrompt = ({
           const isTicked = ticked.has(barcode)
           return (
             <li key={barcode}>
-              <button
-                type="button"
-                role="checkbox"
-                aria-checked={isTicked}
-                disabled={isRemoving}
-                onClick={() => toggle(barcode)}
-                className="flex w-full cursor-pointer items-center gap-3 px-1 py-3 text-left transition-colors duration-160 ease-fade hover:bg-muted"
-              >
-                <span
-                  className={cn(
-                    'flex size-5 shrink-0 items-center justify-center rounded-(--radius) border transition-colors duration-160 ease-fade',
-                    isTicked
-                      ? 'border-foreground bg-foreground text-background'
-                      : 'border-border',
-                  )}
-                >
-                  {isTicked && <Check className="size-3.5" />}
-                </span>
+              <label className="flex w-full cursor-pointer items-center gap-3 px-1 py-3 text-left transition-colors duration-160 ease-fade hover:bg-muted">
+                <Checkbox
+                  checked={isTicked}
+                  disabled={isRemoving}
+                  onCheckedChange={() => toggle(barcode)}
+                />
                 <span className="flex min-w-0 flex-col">
                   <span className="type-caps truncate text-[11px] text-muted-foreground">
                     {release.artist}
@@ -121,7 +108,7 @@ export const FulfilledWantsPrompt = ({
                     {release.title}
                   </span>
                 </span>
-              </button>
+              </label>
             </li>
           )
         })}

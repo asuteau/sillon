@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { WifiOff } from 'lucide-react'
 
+import { Button } from '#/shared/components/ui/button'
+
 export const Route = createFileRoute('/offline')({
   component: OfflinePage,
 })
@@ -15,13 +17,9 @@ function OfflinePage() {
       <p className="max-w-xs text-sm text-muted-foreground">
         Your collection is available if it was loaded during your last session.
       </p>
-      <button
-        type="button"
-        onClick={handleRetry}
-        className="mt-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-      >
+      <Button onClick={handleRetry} className="mt-2">
         ↺ Try again
-      </button>
+      </Button>
     </div>
   )
 }

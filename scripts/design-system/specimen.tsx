@@ -28,6 +28,8 @@ import { Header } from '#/shared/components/Header'
 import { HouseSleeve } from '#/shared/components/HouseSleeve'
 import { ReadingState } from '#/shared/components/ReadingState'
 import { RecordHeading } from '#/shared/components/RecordHeading'
+import { MasterCard } from '#/features/search/components/MasterCard'
+import { RecordList } from '#/shared/components/RecordList'
 import { SortChips } from '#/shared/components/SortChips'
 import { ThemeToggle } from '#/shared/components/ThemeToggle'
 import { Disc } from '#/shared/components/brand/Disc'
@@ -280,6 +282,21 @@ const Specimen = () => {
           <Chip>Four</Chip>
           <Chip>Five</Chip>
         </ChipRow>
+        {/* Search's filters: mono count and label share a baseline */}
+        <ChipRow>
+          <Chip active className="items-baseline">
+            Studio albums
+            <span className="type-catalogue text-[11px] opacity-60">8</span>
+          </Chip>
+          <Chip className="items-baseline">
+            EPs
+            <span className="type-catalogue text-[11px] opacity-60">1</span>
+          </Chip>
+          <Chip className="items-baseline">
+            Compilations
+            <span className="type-catalogue text-[11px] opacity-60">10</span>
+          </Chip>
+        </ChipRow>
         <SortChips
           value={sort}
           onSelect={(key) =>
@@ -289,6 +306,30 @@ const Specimen = () => {
             }))
           }
         />
+      </Section>
+
+      <Section id="master-card" title="MasterCard (Search badges)">
+        <RecordList>
+          {[
+            { id: 1, inCollection: true, inWantlist: false },
+            { id: 2, inCollection: false, inWantlist: true },
+            { id: 3, inCollection: true, inWantlist: true },
+            { id: 4, inCollection: false, inWantlist: false },
+          ].map((m) => (
+            <MasterCard
+              key={m.id}
+              master={{
+                ...m,
+                title: 'Alive 2007',
+                artist: 'Daft Punk',
+                credits: ['Daft Punk'],
+                year: 2007,
+                formats: ['CD'],
+              }}
+              onClick={() => {}}
+            />
+          ))}
+        </RecordList>
       </Section>
 
       <Section id="input" title="Input">

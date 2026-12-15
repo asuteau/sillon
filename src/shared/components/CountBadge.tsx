@@ -1,3 +1,4 @@
+import { Badge } from '#/shared/components/ui/badge'
 import { useCountRoll } from '#/shared/hooks/use-count-roll'
 
 interface CountBadgeProps {
@@ -13,11 +14,11 @@ export const CountBadge = ({ count, animated = true }: CountBadgeProps) => {
   if (isHidden) return null
 
   return (
-    <span
+    <Badge
       ref={rootRef}
       role="img"
       aria-label={String(shown)}
-      className="flex min-w-4 items-center justify-center rounded-full bg-foreground px-1 py-0.5 font-mono text-[9px] leading-none font-medium text-background tabular-nums [font-stretch:87.5%]"
+      className="min-w-5 bg-foreground px-1.5 font-mono text-[10px] leading-none text-background tabular-nums [font-stretch:87.5%]"
     >
       <span aria-hidden className="flex">
         {columns.map(({ digit, from }, i) => (
@@ -41,6 +42,6 @@ export const CountBadge = ({ count, animated = true }: CountBadgeProps) => {
           </span>
         ))}
       </span>
-    </span>
+    </Badge>
   )
 }
