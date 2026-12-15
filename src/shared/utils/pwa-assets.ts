@@ -126,8 +126,8 @@ export const BANNER_COLOURS: Record<
   BannerTheme,
   { ground: string; ink: string; muted: string }
 > = {
-  dark: { ground: VINYL_BLACK, ink: '#ebeae7', muted: '#8b8a87' },
-  light: { ground: '#f5f5f3', ink: '#141413', muted: '#6b6b69' },
+  dark: { ground: VINYL_BLACK, ink: '#efe6da', muted: '#a09282' },
+  light: { ground: '#f3ede2', ink: '#2a221d', muted: '#6e6256' },
 }
 
 /** Groove on the left, wordmark and tagline on the right */

@@ -25,6 +25,9 @@ const buttonCva = cva(
         // doesn't show through as a ring around it
         lacquer:
           'border-0 bg-(image:--lacquer-satin) text-lacquer-foreground shadow-(--lacquer-satin-shadow) hover:bg-(image:--lacquer-satin-hover)',
+        // Secondary brand action beside a lacquer button: copper tint, foreground label
+        'lacquer-tint':
+          'border-(--lacquer-2)/55 bg-(--lacquer-2)/18 text-foreground hover:bg-(--lacquer-2)/28',
       },
       size: {
         xs: "h-6 coarse:h-9 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3 coarse:[&_svg:not([class*='size-'])]:size-4",

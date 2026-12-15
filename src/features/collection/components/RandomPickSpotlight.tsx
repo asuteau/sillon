@@ -28,7 +28,11 @@ export const RandomPickSpotlight = ({
       onClose={onClose}
       actions={
         <>
-          <Button variant="lacquer" onClick={onPickAgain} disabled={isPicking}>
+          <Button
+            variant="lacquer-tint"
+            onClick={onPickAgain}
+            disabled={isPicking}
+          >
             {isPicking ? <GrooveLoader size={14} /> : <RandomPickIcon />}
             Pick again
           </Button>

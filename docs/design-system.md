@@ -50,7 +50,7 @@ Leading goes through `--tw-leading` so a `text-*` size utility doesn't reset it.
 
 ## 3. Colour and tokens
 
-The interface is black, white and grey with a slight warm bias. Theme follows the OS (`prefers-color-scheme`); the theme toggle stores `light` / `dark` / `auto` in `localStorage` and sets `.light` or `.dark` on `<html>` (an inline script in `__root.tsx` does it before paint). Light and dark get equal care; the signature is strongest in dark.
+The interface is warm paper and espresso, with copper-tinted lines: no pure black or white in the chrome (vinyl black stays the brand ground). Theme follows the OS (`prefers-color-scheme`); the theme toggle stores `light` / `dark` / `auto` in `localStorage` and sets `.light` or `.dark` on `<html>` (an inline script in `__root.tsx` does it before paint). Light and dark get equal care; the signature is strongest in dark.
 
 ### Copper is a material, not an accent
 
@@ -75,17 +75,17 @@ How copper was chosen, in order (specimens in `docs/brand/specimens/`, open in a
 
 The contract is **shadcn's variables**, defined for light (`:root`) and dark (`.dark`, and `@media (prefers-color-scheme: dark) { :root:not(.light) }` — keep the two dark blocks in sync). Components use the Tailwind colours they map to (`bg-background`, `text-muted-foreground`, `border-border`…), never raw values.
 
-| Variable                          | Light                 | Dark                  | Notes                                             |
-| --------------------------------- | --------------------- | --------------------- | ------------------------------------------------- |
-| `--background`                    | `#f5f5f3`             | `#0e0e0d`             | Mirrored by the `theme-color` metas               |
-| `--foreground`                    | `#141413`             | `#ebeae7`             |                                                   |
-| `--card` / `--popover`            | `#fbfbfa`             | `#151514` / `#181817` |                                                   |
-| `--primary`                       | `#141413`             | `#ebeae7`             | The text colour: solid black / solid white button |
-| `--secondary` / `--accent`        | `#e9e8e5`             | `#222220`             | Neutral fills, not a hue accent                   |
-| `--muted` / `--muted-foreground`  | `#ebeae7` / `#6b6b69` | `#1d1d1c` / `#8b8a87` |                                                   |
-| `--border` / `--input` / `--ring` | greys                 | greys                 | Focus outline itself uses `--foreground`          |
-| `--destructive`                   | oklch red             | oklch red             | The one hue in the UI chrome, for errors only     |
-| `--radius`                        | `2px`                 |                       | See the shape rule                                |
+| Variable                          | Light                 | Dark                  | Notes                                          |
+| --------------------------------- | --------------------- | --------------------- | ---------------------------------------------- |
+| `--background`                    | `#f3ede2`             | `#1f1a17`             | Mirrored by the `theme-color` metas            |
+| `--foreground`                    | `#2a221d`             | `#efe6da`             |                                                |
+| `--card` / `--popover`            | `#faf6ee`             | `#26201c` / `#2a231f` |                                                |
+| `--primary`                       | `#2a221d`             | `#efe6da`             | The text colour: solid warm brown / warm white |
+| `--secondary` / `--accent`        | `#ecdfd2`             | `#3a2d26`             | Copper-tinted fills, not a hue accent          |
+| `--muted` / `--muted-foreground`  | `#eee2d5` / `#6e6256` | `#30251f` / `#a09282` |                                                |
+| `--border` / `--input` / `--ring` | warm, copper-tinted   | warm, copper-tinted   | Focus outline itself uses `--foreground`       |
+| `--destructive`                   | oklch red             | oklch red             | The one hue in the UI chrome, for errors only  |
+| `--radius`                        | `2px`                 |                       | See the shape rule                             |
 
 ### Sillon additions
 
@@ -262,7 +262,7 @@ Eight icons in the groove's line language, built on `Icon`: 24px grid, 1.5 strok
 | `WantlistIcon`      | A dashed empty sleeve                          |
 | `FulfilledWantIcon` | A closed sleeve holding a record               |
 | `ScanIcon`          | A barcode spaced like grooves, in a viewfinder |
-| `RandomPickIcon`    | A needle dropping onto a groove                |
+| `RandomPickIcon`    | Two lines crossing: draw one at random         |
 | `SearchIcon`        | A lens with one groove                         |
 | `PortraitIcon`      | A portrait frame holding one groove            |
 
@@ -339,14 +339,14 @@ pnpm generate:pwa-assets   # re-run after changing the mark, lacquer stops or vi
 
 Sillon's own loading screen (app shell, cold start) does follow the theme and uses the groove loader.
 
-`theme-color` has light (`#f5f5f3`) and dark (`#0e0e0d`) variants via `media="(prefers-color-scheme: …)"`, mirroring `--background`.
+`theme-color` has light (`#f3ede2`) and dark (`#1f1a17`) variants via `media="(prefers-color-scheme: …)"`, mirroring `--background`.
 
 ---
 
 ## 10. Components
 
 - shadcn (style `base-nova`) + Base UI + vaul for behaviour and accessibility; all styling rewritten. Primitives live in `src/shared/components/ui/`.
-- `Button` variants: `default` (solid `--primary`), `outline`, `secondary`, `ghost`, `destructive`, `link`, `lacquer` (satin, brand moments only — see §3).
+- `Button` variants: `default` (solid `--primary`), `outline`, `secondary`, `ghost`, `destructive`, `link`, `lacquer` (satin, brand moments only — see §3), `lacquer-tint` (18% copper fill and edge, foreground label: the secondary brand action beside a lacquer button, e.g. Pick again).
 - `Chip`: round, active chip is solid foreground.
 - Bottom sheets: `Drawer` (vaul); 14px top corners.
 - Screens: `Page` wraps every screen's content (the landing page excepted): `max-w-270`, 16px gutters, `24px` below the Header on mobile, `40px` from `sm`. Set it there, never per route.

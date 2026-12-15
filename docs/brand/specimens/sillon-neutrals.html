@@ -1,0 +1,577 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neutrals and Random pick icon studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap"
+/>
+<style>
+  :root {
+    --font-sans: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Martian Mono', ui-monospace, monospace;
+    --lacquer-1: #f2d3bf;
+    --lacquer-2: #b06d4a;
+    --lacquer-3: #e6b394;
+    --lacquer-fg: #0d0d0e;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 32px;
+    font-family: var(--font-sans);
+    background: #fff;
+    color: #222;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+  h2 {
+    font-size: 15px;
+    margin: 40px 0 4px;
+  }
+  .note {
+    font: 400 12px/1.5 var(--font-mono);
+    color: #666;
+    margin: 0 0 16px;
+    max-width: 90ch;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-bottom: 24px;
+    border: 1px solid #ccc;
+  }
+  .panel {
+    padding: 20px;
+    background: var(--background);
+    color: var(--foreground);
+    min-width: 0;
+  }
+  .panel + .panel {
+    border-left: 1px solid var(--border);
+  }
+  .label {
+    font: 500 11px var(--font-mono);
+    color: var(--muted-foreground);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sleeves {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 6px 0 14px;
+  }
+  .sleeve {
+    width: 74px;
+    height: 74px;
+    border-radius: 2px;
+    background: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .sleeve.c1 {
+    background: #8a5a44;
+  }
+  .sleeve.c2 {
+    background: #3d4a55;
+  }
+  .sleeve.c3 {
+    background: #c9b27a;
+  }
+  .home {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .home h3 {
+    margin: 0 0 2px;
+    font-size: 17px;
+  }
+  .home p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+  .btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  button {
+    font: 500 14px var(--font-sans);
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: default;
+  }
+  .b-default {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .b-outline {
+    background: transparent;
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+  .b-secondary {
+    background: var(--secondary);
+    color: var(--foreground);
+  }
+  .b-lacquer {
+    background: linear-gradient(180deg, var(--lacquer-1), var(--lacquer-3));
+    color: var(--lacquer-fg);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 60%),
+      0 1px 0 color-mix(in srgb, var(--lacquer-2) 35%, transparent),
+      0 4px 14px color-mix(in srgb, var(--lacquer-2) 35%, transparent);
+  }
+  .card {
+    margin-top: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .card .muted {
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+  .bars {
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .bar {
+    height: 8px;
+    background: var(--muted-foreground);
+    opacity: 0.55;
+    border-radius: 1px;
+  }
+  .bar.lead {
+    background: var(--lacquer-2);
+    opacity: 1;
+  }
+  .fig {
+    font: 400 11px/1.6 var(--font-mono);
+    color: var(--muted-foreground);
+    margin-top: 12px;
+  }
+  .swatches {
+    display: flex;
+    margin-top: 12px;
+  }
+  .swatches span {
+    flex: 1;
+    height: 22px;
+    border: 1px solid var(--border);
+  }
+  /* icons */
+  .icons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .ic {
+    border: 1px solid #ccc;
+    padding: 14px;
+    background: #f5f5f3;
+    color: #141413;
+  }
+  .ic.dark {
+    background: #0e0e0d;
+    color: #ebeae7;
+    border-color: #333;
+  }
+  .ic h4 {
+    margin: 0 0 2px;
+    font-size: 13px;
+  }
+  .ic p {
+    margin: 0 0 12px;
+    font: 400 11px/1.4 var(--font-mono);
+    opacity: 0.7;
+  }
+  .ic .sizes {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ic .b-lacquer {
+    height: 36px;
+  }
+
+  /* copper button studies */
+  .cb {
+    display: grid;
+    grid-template-columns: 150px 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    border: 1px solid #ccc;
+    border-bottom: 0;
+  }
+  .cb:last-child {
+    border-bottom: 1px solid #ccc;
+  }
+  .cb > div {
+    padding: 16px 18px;
+    background: var(--background);
+    color: var(--foreground);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 68px;
+  }
+  .cb > .nm {
+    background: #fff;
+    color: #222;
+    display: block;
+    border-right: 1px solid #ccc;
+  }
+  .cb > .nm b {
+    display: block;
+    font-size: 13px;
+  }
+  .cb > .nm i {
+    font: 400 10.5px/1.4 var(--font-mono);
+    color: #666;
+    font-style: normal;
+  }
+  .cb button {
+    color: var(--foreground);
+  }
+  .cb .k-tint {
+    background: color-mix(in srgb, var(--lacquer-2) 18%, transparent);
+    border-color: color-mix(in srgb, var(--lacquer-2) 55%, transparent);
+  }
+  .cb .k-ring {
+    background: transparent;
+    border: 1.5px solid var(--lacquer-2);
+  }
+  .cb .k-ring:hover {
+    background: color-mix(in srgb, var(--lacquer-2) 14%, transparent);
+  }
+  .cb .k-matte {
+    background: #dba988;
+    color: var(--lacquer-fg);
+  }
+  .cb .k-pressed {
+    background: linear-gradient(180deg, var(--lacquer-3), var(--lacquer-1));
+    color: var(--lacquer-fg);
+    box-shadow:
+      inset 0 2px 3px color-mix(in srgb, var(--lacquer-2) 55%, transparent),
+      inset 0 -1px 0 rgb(255 255 255 / 50%);
+  }
+  .cb .k-disc {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding-left: 6px;
+  }
+  .cb .k-disc::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        var(--primary) 0 2px,
+        transparent 2.5px
+      ),
+      linear-gradient(180deg, var(--lacquer-1), var(--lacquer-3));
+  }
+  .cb .k-edge {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 2px 0 var(--lacquer-2);
+  }
+  .cb .k-glow {
+    background: linear-gradient(180deg, var(--lacquer-1), var(--lacquer-3));
+    color: var(--lacquer-fg);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 60%),
+      0 0 0 4px color-mix(in srgb, var(--lacquer-2) 22%, transparent),
+      0 6px 22px color-mix(in srgb, var(--lacquer-2) 45%, transparent);
+  }
+  .cb .k-sheen {
+    color: var(--lacquer-fg);
+    background: linear-gradient(
+      115deg,
+      var(--lacquer-1) 0%,
+      var(--lacquer-3) 38%,
+      #fbe9dc 50%,
+      var(--lacquer-3) 62%,
+      #d9a07e 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 55%),
+      0 3px 12px color-mix(in srgb, var(--lacquer-2) 30%, transparent);
+  }
+</style>
+
+<h1>Neutrals and Random pick icon</h1>
+<p class="note">
+  Copper stays a material (brand moments only, never an accent). Only the
+  neutrals move. Each row: light and dark of one palette on Home, buttons, card,
+  Portrait bars. Contrast figures are computed in the page.
+</p>
+
+<div id="palettes"></div>
+
+<h2>Copper button studies</h2>
+<p class="note">
+  New paints, not repeating the nine in sillon-lacquer-buttons.html. Same label,
+  on palette B (paper) and C (copper-tinted), light then dark. Labels stay on
+  the dark or foreground token: copper text is under 4.5:1 on light grounds.
+</p>
+<div id="cbs"></div>
+<h2>Random pick icon candidates</h2>
+<p class="note">
+  Groove line language: 24px grid, 1.5 stroke, round caps. On the satin button
+  at 14, 16 and 24px, light and dark context. E is the current icon.
+</p>
+<div class="icons" id="icons"></div>
+
+<script>
+  const P = {
+    A: {
+      name: 'A · Current',
+      desc: 'Near-black and white, slight warm bias.',
+      light: {
+        background: '#f5f5f3',
+        foreground: '#141413',
+        card: '#fbfbfa',
+        primary: '#141413',
+        'primary-foreground': '#fbfbfa',
+        secondary: '#e9e8e5',
+        muted: '#ebeae7',
+        'muted-foreground': '#6b6b69',
+        border: '#dddcda',
+      },
+      dark: {
+        background: '#0e0e0d',
+        foreground: '#ebeae7',
+        card: '#151514',
+        primary: '#ebeae7',
+        'primary-foreground': '#121211',
+        secondary: '#222220',
+        muted: '#1d1d1c',
+        'muted-foreground': '#8b8a87',
+        border: '#262625',
+      },
+    },
+    B: {
+      name: 'B · Warm paper',
+      desc: 'Cream and kraft light; espresso dark; warm brown text and primary.',
+      light: {
+        background: '#f3ede2',
+        foreground: '#2a221d',
+        card: '#faf6ee',
+        primary: '#2a221d',
+        'primary-foreground': '#faf6ee',
+        secondary: '#e9e1d3',
+        muted: '#ece4d6',
+        'muted-foreground': '#6e6256',
+        border: '#dcd2c1',
+      },
+      dark: {
+        background: '#1f1a17',
+        foreground: '#efe6da',
+        card: '#26201c',
+        primary: '#efe6da',
+        'primary-foreground': '#241e1a',
+        secondary: '#322a24',
+        muted: '#2b241f',
+        'muted-foreground': '#a09282',
+        border: '#3a322b',
+      },
+    },
+    C: {
+      name: 'C · Copper-tinted',
+      desc: "Today's structure, every neutral nudged toward copper's hue (chroma ≈ 0.01–0.02). Text stays darker.",
+      light: {
+        background: '#f6f2ef',
+        foreground: '#1f1915',
+        card: '#fcfaf8',
+        primary: '#1f1915',
+        'primary-foreground': '#fcfaf8',
+        secondary: '#ece5e0',
+        muted: '#eee8e3',
+        'muted-foreground': '#6f645d',
+        border: '#dfd6d0',
+      },
+      dark: {
+        background: '#17120f',
+        foreground: '#ede5df',
+        card: '#1d1713',
+        primary: '#ede5df',
+        'primary-foreground': '#1a1411',
+        secondary: '#2a221d',
+        muted: '#231c18',
+        'muted-foreground': '#968a82',
+        border: '#332923',
+      },
+    },
+    D: {
+      name: 'D · Paper + copper-tinted lines',
+      desc: 'B grounds and text; borders, muted and secondary fills carry copper.',
+      light: {
+        background: '#f3ede2',
+        foreground: '#2a221d',
+        card: '#faf6ee',
+        primary: '#2a221d',
+        'primary-foreground': '#faf6ee',
+        secondary: '#ecdfd2',
+        muted: '#eee2d5',
+        'muted-foreground': '#6e6256',
+        border: '#e0cdbd',
+      },
+      dark: {
+        background: '#1f1a17',
+        foreground: '#efe6da',
+        card: '#26201c',
+        primary: '#efe6da',
+        'primary-foreground': '#241e1a',
+        secondary: '#3a2d26',
+        muted: '#30251f',
+        'muted-foreground': '#a09282',
+        border: '#47352c',
+      },
+    },
+  }
+  const lum = (h) => {
+    const c = [1, 3, 5]
+      .map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+  }
+  const cr = (a, b) => {
+    const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m)
+    return ((x + 0.05) / (y + 0.05)).toFixed(1)
+  }
+  const ICON = {
+    die: '<rect x="4" y="4" width="16" height="16" rx="2.5"/><g fill="currentColor" stroke="none"><circle cx="8.6" cy="8.6" r="1.1"/><circle cx="15.4" cy="8.6" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="8.6" cy="15.4" r="1.1"/><circle cx="15.4" cy="15.4" r="1.1"/></g>',
+    shuffle:
+      '<path d="M3 7h3.5c2.5 0 4 1.5 5.5 4s3 6 6 6H21"/><path d="M18 14l3 3-3 3"/><path d="M3 17h3.5c1.5 0 2.6-.6 3.5-1.6"/><path d="M14 8.6C14.9 7.6 16 7 17.5 7H21"/><path d="M18 4l3 3-3 3"/>',
+    crate:
+      '<path d="M4 12h16v8H4z"/><path d="M7 12V4h10v8"/><circle cx="12" cy="8" r="2"/><path d="M10 16h4"/>',
+    spin: '<circle cx="11" cy="13" r="7.5"/><circle cx="11" cy="13" r="3.5"/><circle cx="11" cy="13" r=".6" fill="currentColor"/><path d="M16.5 4A9 9 0 0 1 21 10"/><path d="M21 5.5V10h-4.5"/>',
+    needle:
+      '<path d="M11 13m-8.8 0a8.8 8.8 0 1 0 17.6 0" opacity=".0"/><path d="M13.2 13a2.2 2.2 0 1 0-4.4 0 4 4 0 0 0 7 2.6 6 6 0 0 0-9-7.6 8 8 0 0 0 .4 11"/><path d="M21 3v5.5L15.2 13"/><circle cx="15.2" cy="13" r="1.3" fill="currentColor" stroke="none"/>',
+  }
+  const NAMES = [
+    ['die', 'A · Die', 'The common random signal'],
+    ['shuffle', 'B · Shuffle', 'Crossing arrows; generic'],
+    ['crate', 'C · Sleeve from crate', 'Matches the landing film'],
+    ['spin', 'D · Record + arc', 'A record, drawn again'],
+    ['needle', 'E · Needle (current)', 'Approximated spiral'],
+  ]
+  const svg = (k, s) =>
+    `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`
+
+  const css = (t) =>
+    Object.entries(t)
+      .map(([k, v]) => `--${k}:${v}`)
+      .join(';')
+  const panel = (t, mode) => `
+    <div class="panel" style="${css(t)}">
+      <div class="label"><span>${mode}</span><span>${t.background} · ${t.foreground}</span></div>
+      <div class="home">
+        <div class="sleeves"><div class="sleeve"></div><div class="sleeve c1"></div><div class="sleeve c2"></div></div>
+        <h3>Not sure what to play?</h3>
+        <p>Let the crate decide.</p>
+        <div class="btns">
+          <button class="b-lacquer">${svg('die', 16)}Pick for me</button>
+          <button class="b-default">Connect</button>
+          <button class="b-outline">Filter</button>
+          <button class="b-secondary">Sort</button>
+        </div>
+      </div>
+      <div class="card">
+        Top artists <span class="muted">· Your collection</span>
+        <div class="bars"><div class="bar lead" style="width:92%"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:46%"></div></div>
+      </div>
+      <div class="swatches">${['background', 'card', 'secondary', 'muted', 'border', 'foreground'].map((k) => `<span style="background:var(--${k})" title="${k}"></span>`).join('')}</div>
+      <div class="fig">
+        text ${cr(t.foreground, t.background)}:1 · muted ${cr(t['muted-foreground'], t.background)}:1 ·
+        on card ${cr(t['muted-foreground'], t.card)}:1 · button ${cr(t['primary-foreground'], t.primary)}:1
+      </div>
+    </div>`
+  document.getElementById('palettes').innerHTML = Object.values(P)
+    .map(
+      (p) =>
+        `<h2>${p.name}</h2><p class="note">${p.desc}</p><div class="row">${panel(p.light, 'light')}${panel(p.dark, 'dark')}</div>`,
+    )
+    .join('')
+
+  const KINDS = [
+    [
+      'k-tint',
+      'Tint',
+      '18% copper fill, copper edge, foreground text. Quietest.',
+    ],
+    ['k-ring', 'Ring', 'Outline only, copper ring, fills on hover.'],
+    ['k-matte', 'Matte', 'Flat mid copper, no shadow, dark text.'],
+    ['k-pressed', 'Pressed', 'Satin inverted: inset, like a stamped label.'],
+    [
+      'k-disc',
+      'Disc',
+      'Primary pill with a copper record label as the bullet.',
+    ],
+    ['k-edge', 'Edge', 'Warm primary pill, copper bottom edge only.'],
+    ['k-glow', 'Glow', 'Satin with a lacquer halo. Landing CTA only?'],
+    ['k-sheen', 'Sheen', 'Satin with a diagonal light band.'],
+  ]
+  document.getElementById('cbs').innerHTML =
+    KINDS.map(
+      ([c, n, d]) => `
+    <div class="cb"><div class="nm"><b>${n}</b><i>${d}</i></div>
+    ${[
+      ['B', 'light'],
+      ['B', 'dark'],
+      ['C', 'light'],
+      ['C', 'dark'],
+    ]
+      .slice(0, 2)
+      .map(
+        ([k, m]) =>
+          `<div style="${css(P[k][m])}"><button class="${c}">${svg('die', 16)}Pick for me</button><button class="${c}">Scan</button></div>`,
+      )
+      .join('')}
+    </div>`,
+    ).join('') +
+    '<p class="note" style="margin-top:12px">Showing palette B. Use the dark row of each for the espresso ground; C differs only by hue of the ground.</p>'
+
+  document.getElementById('icons').innerHTML = NAMES.map(
+    ([k, n, d]) => `
+    <div>
+      <div class="ic"><h4>${n}</h4><p>${d}</p>
+        <div class="sizes">${[14, 16, 24].map((s) => svg(k, s)).join('')}</div>
+        <button class="b-lacquer">${svg(k, 16)}Pick for me</button>
+      </div>
+      <div class="ic dark" style="border-top:0"><div class="sizes">${[14, 16, 24].map((s) => svg(k, s)).join('')}</div>
+        <button class="b-lacquer">${svg(k, 14)}Pick for me</button></div>
+    </div>`,
+  ).join('')
+</script>
