@@ -46,7 +46,7 @@ describe('readmeBannerSvg', () => {
 
   it('sets each theme on its ground colour', () => {
     expect(dark).toContain(`<rect width="100%" height="100%" fill="#0a0a0b"/>`)
-    expect(light).toContain(`<rect width="100%" height="100%" fill="#f5f5f3"/>`)
+    expect(light).toContain(`<rect width="100%" height="100%" fill="#f3ede2"/>`)
   })
 
   it('strokes the groove with all three lacquer stops', () => {

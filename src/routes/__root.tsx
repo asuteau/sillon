@@ -46,12 +46,12 @@ export const Route = createRootRouteWithContext<{
       // Mirrors --background in styles.css (light / dark)
       {
         name: 'theme-color',
-        content: '#f5f5f3',
+        content: '#f3ede2',
         media: '(prefers-color-scheme: light)',
       },
       {
         name: 'theme-color',
-        content: '#0e0e0d',
+        content: '#1f1a17',
         media: '(prefers-color-scheme: dark)',
       },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
