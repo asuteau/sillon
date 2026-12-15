@@ -72,4 +72,4 @@ SESSION_SECRET=
 ## Status
 
 In active development, migrated from Remix to TanStack Start.
-The phased plan is in [`docs/roadmap.md`](docs/roadmap.md).
+Open work is tracked in GitHub Issues.

@@ -5,10 +5,12 @@ Personal vinyl record collection app connected to Discogs.
 ## Commands
 
 ```bash
+source ~/.nvm/nvm.sh && nvm use   # Node 24 (.nvmrc); the default shell node is older
 pnpm dev                          # Start dev server
 pnpm build                        # Production build
 pnpm test                         # Run tests (vitest)
-pnpm check && npx tsc --noEmit    # Run after every code change (prettier + eslint fix, typecheck)
+pnpm check                        # Fix formatting and lint (rewrites files)
+pnpm verify                       # Run after every code change: what CI runs (format, lint, typecheck, test), read-only
 ```
 
 ## Stack

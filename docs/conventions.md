@@ -39,3 +39,7 @@ One file per responsibility, named `{domain}.{role}.ts`. When a role outgrows on
 | `.test-utils.ts` | Helpers shared by several tests, never imported by app code            |
 
 Components are `PascalCase.tsx`; hooks are `use-kebab-case.ts`.
+
+## Loading states
+
+`{Component}Skeleton.tsx` sits next to the component it stands in for, built from that component's size classes or shared constants, never hand-copied pixel values. A route's `pendingComponent` is set in the route file and imports the skeleton from `features/` or `shared/components/`.

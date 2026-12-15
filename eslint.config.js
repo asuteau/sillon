@@ -80,6 +80,7 @@ export default [
       'prettier.config.js',
       '.output/**',
       'dev-dist/**',
+      '.claude/**',
     ],
   },
 ]
