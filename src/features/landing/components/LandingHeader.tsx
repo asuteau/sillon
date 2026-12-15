@@ -38,7 +38,7 @@ export const LandingHeader = () => (
         <ThemeToggle />
         <a
           href="/auth/login"
-          className={buttonVariants({ variant: 'default', size: 'sm' })}
+          className={buttonVariants({ variant: 'default', size: 'default' })}
         >
           Connect
         </a>

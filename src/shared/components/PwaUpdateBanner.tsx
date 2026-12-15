@@ -1,4 +1,6 @@
 import { X } from 'lucide-react'
+
+import { Button } from '#/shared/components/ui/button'
 import { useState } from 'react'
 import { usePwaUpdate } from '#/shared/hooks/use-pwa-update'
 
@@ -28,14 +30,15 @@ export const PwaUpdateBanner = () => {
       >
         ↑ New version available — tap to update
       </button>
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="icon"
         onClick={handleDismiss}
         aria-label="Dismiss"
-        className="shrink-0 rounded-full p-1 hover:bg-primary-foreground/15"
+        className="shrink-0 text-primary-foreground hover:bg-primary-foreground/15 dark:hover:bg-primary-foreground/15"
       >
-        <X size={14} />
-      </button>
+        <X />
+      </Button>
     </div>
   )
 }

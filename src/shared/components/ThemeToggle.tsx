@@ -1,7 +1,7 @@
 import { Moon, Sun, SunMoon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { buttonVariants } from '#/shared/components/ui/button'
+import { Button } from '#/shared/components/ui/button'
 
 type ThemeMode = 'light' | 'dark' | 'auto'
 
@@ -71,12 +71,11 @@ export const ThemeToggle = () => {
       : `Theme mode: ${mode}. Click to switch mode.`
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="outline"
       onClick={toggleMode}
       aria-label={label}
       title={label}
-      className={buttonVariants({ variant: 'outline', size: 'sm' })}
     >
       <span className="sm:hidden">
         {mode === 'auto' ? <SunMoon /> : mode === 'dark' ? <Moon /> : <Sun />}
@@ -84,6 +83,6 @@ export const ThemeToggle = () => {
       <span className="hidden sm:inline">
         {mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark' : 'Light'}
       </span>
-    </button>
+    </Button>
   )
 }

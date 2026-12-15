@@ -16,7 +16,7 @@ export const ReadFailed = ({ onRetry, className }: ReadFailedProps) => (
     )}
   >
     Couldn't reach Discogs.
-    <Button variant="outline" size="sm" onClick={onRetry}>
+    <Button variant="outline" onClick={onRetry}>
       Try again
     </Button>
   </p>

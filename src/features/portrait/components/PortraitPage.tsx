@@ -198,7 +198,7 @@ const PortraitFoot = ({ username }: PortraitFootProps) => (
   <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-border pt-6">
     <a
       href="/auth/logout"
-      className={buttonVariants({ variant: 'outline', size: 'sm' })}
+      className={buttonVariants({ variant: 'outline', size: 'default' })}
     >
       {username} · Logout
     </a>

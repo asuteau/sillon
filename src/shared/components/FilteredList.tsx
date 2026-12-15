@@ -156,7 +156,7 @@ export const FilteredListView = <TRecord extends ListRecord>({
       {matches.length === 0 ? (
         <div className="flex flex-col items-start gap-3">
           <p className="text-muted-foreground">No records match</p>
-          <Button variant="outline" size="sm" onClick={onClearFilters}>
+          <Button variant="outline" onClick={onClearFilters}>
             Clear filters
           </Button>
         </div>

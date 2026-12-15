@@ -247,13 +247,13 @@ const StackScannerContent = ({
           {summary.notFound > 0 && (
             <p className="shrink-0 text-center text-xs text-muted-foreground">
               {plural(summary.notFound, 'barcode')} not on Discogs —{' '}
-              <button
-                type="button"
+              <Button
+                variant="link"
                 onClick={onSearchManually}
-                className="cursor-pointer underline underline-offset-2 hover:text-foreground"
+                className="px-0 text-xs text-muted-foreground underline hover:text-foreground"
               >
                 search manually
-              </button>
+              </Button>
             </p>
           )}
 

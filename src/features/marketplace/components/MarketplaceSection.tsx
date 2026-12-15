@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ExternalLink, RotateCw } from 'lucide-react'
 
 import { Button } from '#/shared/components/ui/button'
+import { Badge } from '#/shared/components/ui/badge'
 import { Skeleton } from '#/shared/components/ui/skeleton'
 
 import type { MarketplaceStats, SuggestedPrice } from '../marketplace.model'
@@ -63,7 +64,6 @@ export const MarketplaceSectionView = ({
       <MarketplaceShell>
         <Button
           variant="ghost"
-          size="sm"
           onClick={onRetry}
           className="text-muted-foreground hover:text-foreground"
         >
@@ -99,12 +99,9 @@ export const MarketplaceSectionView = ({
             Suggested
           </span>
           {suggestedPrices.map(({ condition, price }) => (
-            <span
-              key={condition}
-              className="type-catalogue rounded-full border border-border px-2 py-0.5 text-[11px] text-foreground"
-            >
+            <Badge key={condition} variant="outline" className="type-catalogue">
               {condition} {formatPrice(price)}
-            </span>
+            </Badge>
           ))}
         </div>
       )}

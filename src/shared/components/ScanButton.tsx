@@ -26,7 +26,6 @@ export const ScanButton = ({ username }: ScanButtonProps) => {
     <>
       <Button
         variant="lacquer"
-        size="sm"
         onClick={() => setOpen(true)}
         aria-label={
           stack.records.length > 0
