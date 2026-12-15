@@ -18,9 +18,10 @@ describe('SortChips', () => {
       expect(chip.className).not.toMatch(/--sea-ink|--chip/)
     }
     expect(active.getAttribute('aria-pressed')).toBe('true')
-    expect(active.className).toMatch(/\bbg-foreground\b/)
-    expect(active.className).toMatch(/\btext-background\b/)
-    expect(idle.className).not.toMatch(/\bbg-foreground\b/)
+    // Solid foreground comes from aria-pressed, so only the active chip has it
+    expect(active.className).toMatch(/\baria-pressed:bg-foreground\b/)
+    expect(active.className).toMatch(/\baria-pressed:text-background\b/)
+    expect(idle.getAttribute('aria-pressed')).toBe('false')
     expect(idle.className).toMatch(/\bborder-border\b/)
   })
 })

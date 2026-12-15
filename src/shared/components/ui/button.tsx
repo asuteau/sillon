@@ -27,11 +27,14 @@ const buttonCva = cva(
           'border-0 bg-(image:--lacquer-satin) text-lacquer-foreground shadow-(--lacquer-satin-shadow) hover:bg-(image:--lacquer-satin-hover)',
       },
       size: {
+        xs: "h-6 coarse:h-9 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3 coarse:[&_svg:not([class*='size-'])]:size-4",
         default:
           'h-8 coarse:h-11 gap-1.5 px-3.5 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3',
         sm: "h-7 coarse:h-10 gap-1 px-3 text-[0.8rem] has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-3.5 coarse:[&_svg:not([class*='size-'])]:size-4",
         lg: 'h-10 coarse:h-12 gap-1.5 px-5 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4',
         icon: 'size-8 coarse:size-11',
+        'icon-xs':
+          "size-6 coarse:size-9 [&_svg:not([class*='size-'])]:size-3 coarse:[&_svg:not([class*='size-'])]:size-4",
         'icon-sm': 'size-7 coarse:size-10',
         'icon-lg': 'size-10 coarse:size-12',
       },
