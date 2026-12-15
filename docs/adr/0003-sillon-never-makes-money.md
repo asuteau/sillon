@@ -5,4 +5,4 @@ Sillon is a public app that any Discogs user can sign in to, and it is free with
 ## Consequences
 
 - Introducing any income means dropping Deezer Covers (every record would get a House sleeve) and asking Discogs for written permission.
-- Outbound links to other shops (roadmap "Find elsewhere") can never carry affiliate tags.
+- Outbound links to other shops ("Find elsewhere") can never carry affiliate tags.

@@ -17,6 +17,8 @@
     "lint": "eslint",
     "format": "prettier --check .",
     "check": "prettier --write . && eslint --fix",
+    "typecheck": "tsc --noEmit",
+    "verify": "pnpm format && pnpm lint && pnpm typecheck && pnpm test",
     "generate:pwa-assets": "tsx scripts/generate-pwa-assets.ts",
     "audit:covers": "tsx scripts/cover-audit.ts",
     "audit:vinyl": "tsx --env-file-if-exists=.env scripts/vinyl-colour-audit.ts"
