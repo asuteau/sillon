@@ -316,14 +316,16 @@ const FilterSection = <TValue extends string | number>({
               key={value}
               active={value === active}
               onClick={() => onPick(value)}
-              // The value in full ink, its count muted beside it
-              className={cn('gap-1.5', value !== active && 'text-foreground')}
+              // The value in full ink, its count in a pill beside it
+              className={cn('gap-2', value !== active && 'text-foreground')}
             >
               {label}
               <span
                 className={cn(
-                  'type-catalogue text-xs',
-                  value === active ? 'opacity-70' : 'text-muted-foreground',
+                  'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-mono text-xs leading-none font-medium tabular-nums [font-stretch:87.5%]',
+                  value === active
+                    ? 'bg-background/20 text-background'
+                    : 'bg-secondary text-secondary-foreground',
                 )}
               >
                 {count}
