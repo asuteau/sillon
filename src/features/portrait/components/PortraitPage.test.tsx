@@ -59,6 +59,10 @@ const READ: CollectionScan = {
     { name: 'Grunge', copies: 14 },
     { name: 'Nu Metal', copies: 3 },
   ],
+  topLabels: [
+    { name: 'Sub Pop', copies: 6 },
+    { name: 'Warp (2)', copies: 2 },
+  ],
   pressingDecades: {
     decades: [
       { decade: 1990, copies: 9 },
@@ -143,6 +147,7 @@ describe('PortraitPageView', () => {
     expect(screen.getByText('about 42 s left')).toBeTruthy()
     expect(screen.queryByText('Top artists')).toBeNull()
     expect(screen.queryByText('Top styles')).toBeNull()
+    expect(screen.queryByText('Top labels')).toBeNull()
     expect(screen.queryByText('Nirvana')).toBeNull()
     expect(screen.queryByText('Pressing decade')).toBeNull()
     expect(screen.queryByText('Additions by year')).toBeNull()
@@ -194,6 +199,34 @@ describe('PortraitPageView', () => {
         .getByRole('link', { name: 'Nu Metal, 3 records' })
         .getAttribute('href'),
     ).toBe('/collection?style=Nu+Metal')
+  })
+
+  it('ranks top labels, shown without disambiguator, opening the Collection filtered by the full name', () => {
+    render(<PortraitPageView {...FIGURES} isEmpty={false} />)
+
+    expect(screen.getByText('Top labels')).toBeTruthy()
+    expect(
+      screen
+        .getByRole('link', { name: 'Sub Pop, 6 records' })
+        .getAttribute('href'),
+    ).toBe('/collection?label=Sub+Pop')
+    expect(
+      screen
+        .getByRole('link', { name: 'Warp, 2 records' })
+        .getAttribute('href'),
+    ).toBe('/collection?label=Warp+%282%29')
+  })
+
+  it('hides Top labels when no Label has two Copies', () => {
+    render(
+      <PortraitPageView
+        {...FIGURES}
+        isEmpty={false}
+        scan={{ ...READ, topLabels: [] }}
+      />,
+    )
+
+    expect(screen.queryByText('Top labels')).toBeNull()
   })
 
   it('hides a section with nothing to say', () => {
