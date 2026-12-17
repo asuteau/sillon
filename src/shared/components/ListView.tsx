@@ -19,6 +19,7 @@ import type {
   FullListSource,
   ReadablePage,
 } from '#/shared/hooks/use-full-list-read'
+import { useScrollToTopOnChange } from '#/shared/hooks/use-scroll-to-top-on-change'
 import { useListSearch } from '#/shared/hooks/use-list-search'
 import type { ListPath, ListSearch } from '#/shared/hooks/use-list-search'
 import { readRecords } from '#/shared/utils/full-read'
@@ -285,6 +286,7 @@ const RecordRows = <
   renderRecord,
   children,
 }: RecordRowsProps<TPage, TRecord, TQueryKey>) => {
+  useScrollToTopOnChange(JSON.stringify(listSort))
   if (records.length === 0) {
     return (
       <>
