@@ -16,15 +16,28 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from '#/shared/components/ui/drawer'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '#/shared/components/ui/dialog'
 import { Input } from '#/shared/components/ui/input'
 import { useFullListRead } from '#/shared/hooks/use-full-list-read'
+import { useIsMobile } from '#/shared/hooks/use-is-mobile'
 import type {
   FullListRead,
   FullListSource,
   ReadablePage,
 } from '#/shared/hooks/use-full-list-read'
 import { formatRecords } from '#/shared/utils/format-records'
-import { listFilterOptions, searchArtists } from '#/shared/utils/filter-options'
+import {
+  listFilterOptions,
+  searchArtists,
+  searchLabels,
+} from '#/shared/utils/filter-options'
 import type { FilterOption } from '#/shared/utils/filter-options'
 import { filterRecords, pickFilters } from '#/shared/utils/list-filter'
 import type { ListName } from '#/shared/utils/list-name'
@@ -68,6 +81,9 @@ interface ListFilterPickerProps<
   TQueryKey extends QueryKey,
 > {
   source: FullListSource<TPage, TRecord, TQueryKey>
+  /** Held by the caller: the picker is rebuilt when the list around it swaps */
+  open: boolean
+  onOpenChange: (open: boolean) => void
   filters: ListFilters
   onFiltersChange: (filters: ListFilters) => void
 }
@@ -80,19 +96,20 @@ export const ListFilterPicker = <
   TQueryKey extends QueryKey,
 >({
   source,
+  open,
+  onOpenChange,
   filters,
   onFiltersChange,
 }: ListFilterPickerProps<TPage, TRecord, TQueryKey>) => {
-  const [open, setOpen] = useState(false)
   const { read, retry } = useFullListRead(source, open)
 
   return (
     <>
-      <FilterChip onClick={() => setOpen(true)} />
+      <FilterChip onClick={() => onOpenChange(true)} />
       <FilterPicker
         list={source.list}
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={onOpenChange}
         read={read}
         filters={filters}
         onFiltersChange={onFiltersChange}
@@ -102,9 +119,9 @@ export const ListFilterPicker = <
   )
 }
 
-// A sheet of four sections of Filter options over a whole list. Picking applies at
-// once (the list behind updates, the counts narrow); the sheet stays open to
-// combine kinds.
+// Five sections of Filter options over a whole list: a sheet on mobile, a
+// dialog on desktop. Picking applies at once (the list behind updates, the
+// counts narrow); it stays open to combine kinds.
 export const FilterPicker = ({
   open,
   onOpenChange,
@@ -119,28 +136,54 @@ export const FilterPicker = ({
     [read, filters],
   )
 
+  const isMobile = useIsMobile()
+  const description = `Narrow your ${body.list} by artist, style, Label, Pressing decade or year added`
+  const showButton = matchCount !== undefined && (
+    <Button size="lg" onClick={() => onOpenChange(false)}>
+      Show {formatRecords(matchCount)}
+    </Button>
+  )
+
+  if (isMobile) {
+    return (
+      <Drawer open={open} onOpenChange={onOpenChange}>
+        <DrawerContent>
+          <DrawerHeader className="px-6 text-left">
+            <DrawerTitle className="type-display text-2xl">Filter</DrawerTitle>
+            <DrawerDescription className="sr-only">
+              {description}
+            </DrawerDescription>
+          </DrawerHeader>
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-2">
+            <FilterPickerBody {...body} />
+          </div>
+          {showButton && (
+            <DrawerFooter className="px-6">{showButton}</DrawerFooter>
+          )}
+        </DrawerContent>
+      </Drawer>
+    )
+  }
+
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="sm:mx-auto sm:w-full sm:max-w-lg">
-        <DrawerHeader className="px-6 text-left">
-          <DrawerTitle className="type-display text-2xl">Filter</DrawerTitle>
-          <DrawerDescription className="sr-only">
-            Narrow your {body.list} by artist, style, Pressing decade or year
-            added
-          </DrawerDescription>
-        </DrawerHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-2">
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        className="flex max-h-[85dvh] flex-col gap-4 sm:max-w-lg"
+        showCloseButton={false}
+      >
+        <DialogHeader>
+          <DialogTitle className="type-display text-2xl">Filter</DialogTitle>
+          <DialogDescription className="sr-only">
+            {description}
+          </DialogDescription>
+        </DialogHeader>
+        {/* Room for the focus outline, which the scroll area would clip */}
+        <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 py-1">
           <FilterPickerBody {...body} />
         </div>
-        {matchCount !== undefined && (
-          <DrawerFooter className="px-6">
-            <Button size="lg" onClick={() => onOpenChange(false)}>
-              Show {formatRecords(matchCount)}
-            </Button>
-          </DrawerFooter>
-        )}
-      </DrawerContent>
-    </Drawer>
+        {showButton && <DialogFooter>{showButton}</DialogFooter>}
+      </DialogContent>
+    </Dialog>
   )
 }
 
@@ -196,6 +239,11 @@ export const FilterPickerBody = ({
         values={options.style}
         active={filters.style}
         onPick={pick('style')}
+      />
+      <LabelSection
+        values={options.label}
+        active={filters.label}
+        onPick={pick('label')}
       />
       <FilterSection
         title="Pressing decade"
@@ -268,14 +316,16 @@ const FilterSection = <TValue extends string | number>({
               key={value}
               active={value === active}
               onClick={() => onPick(value)}
-              // The value in full ink, its count muted beside it
-              className={cn('gap-1.5', value !== active && 'text-foreground')}
+              // The value in full ink, its count in a pill beside it
+              className={cn('gap-2', value !== active && 'text-foreground')}
             >
               {label}
               <span
                 className={cn(
-                  'type-catalogue text-xs',
-                  value === active ? 'opacity-70' : 'text-muted-foreground',
+                  'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-mono text-xs leading-none font-medium tabular-nums [font-stretch:87.5%]',
+                  value === active
+                    ? 'bg-background/20 text-background'
+                    : 'bg-secondary text-secondary-foreground',
                 )}
               >
                 {count}
@@ -320,6 +370,37 @@ const ArtistSection = ({ values, active, onPick }: ArtistSectionProps) => {
           type="search"
           aria-label="Search artists"
           placeholder="Search artists"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      }
+    />
+  )
+}
+
+interface LabelSectionProps {
+  values: FilterOption<string>[]
+  active: string | undefined
+  onPick: (value: string) => void
+}
+
+const LabelSection = ({ values, active, onPick }: LabelSectionProps) => {
+  const [query, setQuery] = useState('')
+
+  return (
+    <FilterSection
+      title="Label"
+      noun="labels"
+      values={searchLabels(values, query)}
+      active={active}
+      onPick={onPick}
+      uncapped={query.trim() !== ''}
+      empty="No label matches"
+      lead={
+        <Input
+          type="search"
+          aria-label="Search labels"
+          placeholder="Search labels"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />

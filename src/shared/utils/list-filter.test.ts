@@ -15,17 +15,19 @@ let nextId = 1
 const copy = ({
   artists = [],
   styles = [],
+  labels,
   year = 0,
   added = '2020-01-01T00:00:00-08:00',
 }: {
   artists?: Credit[]
   styles?: string[]
+  labels?: { name: string; catno?: string }[]
   year?: number
   added?: string
 }) => ({
   id: nextId++,
   date_added: added,
-  basic_information: { artists, styles, year },
+  basic_information: { artists, styles, year, labels },
 })
 
 const ids = (records: FilterableRecord[]) => records.map((r) => r.id)
@@ -34,6 +36,48 @@ const NIRVANA = { id: 125246, name: 'Nirvana' }
 const NIRVANA_UK = { id: 307513, name: 'Nirvana (2)' }
 const KORN = { id: 33285, name: 'Korn' }
 const VARIOUS = { id: 194, name: 'Various' }
+
+describe('filterRecords by label', () => {
+  const warp = copy({
+    labels: [
+      { name: 'Warp', catno: 'A' },
+      { name: 'Warp', catno: 'B' },
+    ],
+  })
+  const warp2 = copy({ labels: [{ name: 'Warp (2)' }] })
+  const self = copy({ labels: [{ name: 'Not On Label' }] })
+  const bare = copy({})
+  const records = [warp, warp2, self, bare]
+
+  it('matches the Discogs name, disambiguator included', () => {
+    expect(ids(filterRecords(records, { label: 'Warp' }))).toEqual([warp.id])
+    expect(ids(filterRecords(records, { label: 'Warp (2)' }))).toEqual([
+      warp2.id,
+    ])
+  })
+
+  it('never matches a pseudo-label', () => {
+    expect(filterRecords(records, { label: 'Not On Label' })).toEqual([])
+  })
+
+  it('combines with other kinds', () => {
+    const grunge = copy({ labels: [{ name: 'Warp' }], styles: ['IDM'] })
+    expect(
+      ids(filterRecords([warp, grunge], { label: 'Warp', style: 'IDM' })),
+    ).toEqual([grunge.id])
+  })
+
+  it('is read from the URL as text and dropped when empty', () => {
+    expect(listFilterSchema.parse({ label: 'Warp (2)' }).label).toBe('Warp (2)')
+    expect(listFilterSchema.parse({ label: '' }).label).toBeUndefined()
+  })
+
+  it('shows the chip without the disambiguator', () => {
+    expect(activeFilters({ label: 'Warp (2)' }, undefined)).toEqual([
+      { kind: 'label', label: 'Warp' },
+    ])
+  })
+})
 
 describe('filterRecords', () => {
   it('keeps every record without filters', () => {

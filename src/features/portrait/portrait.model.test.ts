@@ -6,6 +6,7 @@ import {
   additionsByYear,
   pressingDecades,
   topArtists,
+  topLabels,
   topStyles,
 } from './portrait.model'
 
@@ -16,12 +17,14 @@ let nextInstance = 1
 const copy = ({
   artists = [],
   styles = [],
+  labels = [],
   year = 0,
   added = '2020-01-01T00:00:00-08:00',
   instanceId = nextInstance++,
 }: {
   artists?: Credit[]
   styles?: string[]
+  labels?: { name: string; catno?: string }[]
   year?: number
   added?: string
   instanceId?: number
@@ -30,7 +33,7 @@ const copy = ({
     id: instanceId,
     instance_id: instanceId,
     date_added: added,
-    basic_information: { artists, styles, year },
+    basic_information: { artists, styles, labels, year },
   }) as unknown as CollectionRelease
 
 const times = (n: number, make: () => CollectionRelease) =>
@@ -189,6 +192,66 @@ describe('topStyles', () => {
       .map((name) => copy({ styles: [name] }))
 
     expect(topStyles(copies)).toHaveLength(10)
+  })
+})
+
+describe('topLabels', () => {
+  const on = (...names: string[]) => names.map((name) => ({ name }))
+
+  it('ranks Labels by Copies, ties A→Z, single-Copy Labels left out', () => {
+    const copies = [
+      copy({ labels: on('Warp', 'Sub Pop') }),
+      copy({ labels: on('Warp', 'Sub Pop') }),
+      copy({ labels: on('4AD') }),
+      copy({ labels: on('4AD') }),
+      copy({ labels: on('Solo') }),
+    ]
+
+    expect(topLabels(copies)).toEqual([
+      { name: '4AD', copies: 2 },
+      { name: 'Sub Pop', copies: 2 },
+      { name: 'Warp', copies: 2 },
+    ])
+  })
+
+  it('counts a Copy once per Label, however many catalogue numbers', () => {
+    const copies = [
+      copy({
+        labels: [
+          { name: 'Warp', catno: 'A' },
+          { name: 'Warp', catno: 'B' },
+        ],
+      }),
+    ]
+
+    expect(topLabels(copies)).toEqual([])
+    expect(topLabels([...copies, copy({ labels: on('Warp') })])).toEqual([
+      { name: 'Warp', copies: 2 },
+    ])
+  })
+
+  it('keeps homonym Labels apart and skips Not On Label', () => {
+    const copies = [
+      copy({ labels: on('Warp', 'Not On Label (Self-released)') }),
+      copy({ labels: on('Warp (2)', 'Not On Label') }),
+      copy({ labels: on('Not On Label') }),
+    ]
+
+    expect(topLabels(copies)).toEqual([])
+  })
+
+  it('counts a Copy read twice once', () => {
+    const twice = copy({ labels: on('Warp') })
+
+    expect(topLabels([twice, twice])).toEqual([])
+  })
+
+  it('keeps the ten first', () => {
+    const copies = 'ABCDEFGHIJKL'
+      .split('')
+      .flatMap((name) => times(2, () => copy({ labels: on(name) })))
+
+    expect(topLabels(copies)).toHaveLength(10)
   })
 })
 

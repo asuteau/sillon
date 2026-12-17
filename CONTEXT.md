@@ -134,7 +134,7 @@ _Avoid_: Direction
 The sort order a sort key starts with when chosen: descending for `added` and `year` (most recent first), ascending for `artist` and `title` (A→Z).
 
 **Filter**:
-A narrowing of the Collection or the Wantlist to the records matching an artist, a style, a Pressing decade or the year they were added to that list. One value per kind; filters of different kinds combine (Shoegaze pressed in the 1990s). Artists are matched the way Top artists counts them, so a filter from a Portrait entry always shows exactly the number of records that entry showed. A filtered list appears whole or not at all, never growing as records are read.
+A narrowing of the Collection or the Wantlist to the records matching an artist, a style, a Label, a Pressing decade or the year they were added to that list. One value per kind; filters of different kinds combine (Shoegaze pressed in the 1990s). Artists are matched the way Top artists counts them, so a filter from a Portrait entry always shows exactly the number of records that entry showed. A filtered list appears whole or not at all, never growing as records are read.
 _Avoid_: Facet, refine, query, search (search finds records outside the user's lists)
 
 ### Metrics
@@ -151,6 +151,14 @@ _Avoid_: Favourite artists, most played
 The Discogs styles (Shoegaze, Hard Bop, Deep House…) the Collection holds the most Copies of. A Copy counts once for each style it carries. Styles, not Discogs' broad genres (Rock, Electronic…), which say too little about a collection. The ten styles with the most Copies, ties A→Z.
 _Avoid_: Top genres, favourite genres
 
+**Label**:
+The company a Release was issued by, as Discogs credits it. A Release can carry several; a Copy counts once for each distinct Label it carries, however many times Discogs lists it (one per catalogue number). Labels are told apart by Discogs name, disambiguator included, so homonym labels ("Warp", "Warp (2)") stay apart; the disambiguator is not shown. Self-release pseudo-labels ("Not On Label…") are not Labels: they never appear in Top labels or the Filter, though the Copy still counts for any real Label it carries.
+_Avoid_: Imprint, publisher
+
+**Top labels**:
+The Labels the Collection holds the most Copies of. Ten at most, ties A→Z; a Label with a single Copy is never a top label, so the list can hold fewer than ten.
+_Avoid_: Favourite labels
+
 **Pressing decade**:
 The decade a Copy's Release was pressed in, not when the music first came out: a 2016 reissue of a 1959 album counts in the 2010s. Copies whose Release has no year are left out and counted apart.
 _Avoid_: Decade, era, release decade
@@ -160,7 +168,7 @@ The Copies in the Collection grouped by the year they were added to Discogs — 
 _Avoid_: Growth, purchases by year, collection history
 
 **Leader**:
-The entry of a Portrait chart — Top artists, Top styles, Pressing decade, Additions by year — with the most Copies. Entries tied for the most all lead; when every entry ties, there is no Leader. A→Z order among tied artists or styles doesn't make the first one lead.
+The entry of a Portrait chart — Top artists, Top styles, Top labels, Pressing decade, Additions by year — with the most Copies. Entries tied for the most all lead; when every entry ties, there is no Leader. A→Z order among tied artists or styles doesn't make the first one lead.
 _Avoid_: Top, #1, winner, peak
 
 **Estimated value**:

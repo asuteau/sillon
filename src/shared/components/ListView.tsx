@@ -4,7 +4,7 @@ import type {
   QueryKey,
   UseSuspenseInfiniteQueryOptions,
 } from '@tanstack/react-query'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { GrooveLoader } from '#/shared/components/brand/GrooveLoader'
@@ -90,9 +90,14 @@ export const ListView = <
     handleClearFilters,
   } = useListSearch(path, search)
 
+  // Held here, above the swaps between paged, whole and filtered lists, so
+  // the picker stays open while the full read finishes
+  const [pickerOpen, setPickerOpen] = useState(false)
+
   const heading = (hasRecords: boolean) => (
     <>
-      <header className="mb-6 flex items-end justify-between gap-4">
+      {/* As tall as the action, so both lists line up whether or not they have one */}
+      <header className="mb-6 flex min-h-8 items-end justify-between gap-4 coarse:min-h-11">
         <h1 className="type-display text-4xl text-foreground">{title}</h1>
         {hasRecords && action}
       </header>
@@ -101,6 +106,8 @@ export const ListView = <
           <>
             <ListFilterPicker
               source={config.source}
+              open={pickerOpen}
+              onOpenChange={setPickerOpen}
               filters={filters}
               onFiltersChange={handleFiltersChange}
             />

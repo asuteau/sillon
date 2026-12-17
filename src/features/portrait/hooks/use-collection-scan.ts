@@ -7,11 +7,13 @@ import {
   additionsByYear,
   pressingDecades,
   topArtists,
+  topLabels,
   topStyles,
 } from '../portrait.model'
 import type {
   PressingDecades,
   TopArtist,
+  TopLabel,
   TopStyle,
   YearCount,
 } from '../portrait.model'
@@ -23,6 +25,7 @@ export type CollectionScan =
       status: 'read'
       topArtists: TopArtist[]
       topStyles: TopStyle[]
+      topLabels: TopLabel[]
       pressingDecades: PressingDecades
       additionsByYear: YearCount[]
     }
@@ -40,6 +43,7 @@ export const useCollectionScan = (
       status: 'read',
       topArtists: topArtists(read.records),
       topStyles: topStyles(read.records),
+      topLabels: topLabels(read.records),
       pressingDecades: pressingDecades(read.records),
       additionsByYear: additionsByYear(read.records),
     }

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { stripDisambiguator } from './artist-name'
+import { labelDisplayName, recordLabels } from './record-labels'
 
 // Filters: a Collection or Wantlist narrowed to the records matching an
 // artist, a style, a Pressing decade or the year they were added. One value
@@ -13,6 +14,8 @@ export interface FilterableRecord {
   basic_information: {
     year: number
     styles: string[]
+    // Absent counts as none
+    labels?: { name: string; catno?: string }[]
     // anv: the Name variation credited on this record, if any
     artists: { id: number; name: string; anv?: string }[]
   }
@@ -22,13 +25,21 @@ export type ListFilters = {
   /** Discogs artist ID */
   artist?: number
   style?: string
+  /** A Label's Discogs name, disambiguator kept: "Warp (2)" */
+  label?: string
   /** First year of a Pressing decade, e.g. 1990 */
   decade?: number
   /** Year the record was added to the list */
   added?: number
 }
 
-export const FILTER_KINDS = ['artist', 'style', 'decade', 'added'] as const
+export const FILTER_KINDS = [
+  'artist',
+  'style',
+  'label',
+  'decade',
+  'added',
+] as const
 export type FilterKind = (typeof FILTER_KINDS)[number]
 
 const positiveYear = z.number().int().positive()
@@ -39,6 +50,7 @@ export const listFilterSchema = z.object({
   artist: z.number().int().positive().optional().catch(undefined),
   // The router reads "?style=2" as a number
   style: z.coerce.string().min(1).optional().catch(undefined),
+  label: z.coerce.string().min(1).optional().catch(undefined),
   decade: positiveYear.multipleOf(10).optional().catch(undefined),
   added: positiveYear.optional().catch(undefined),
 }) satisfies z.ZodType<ListFilters>
@@ -49,9 +61,10 @@ export const hasFilters = (filters: ListFilters) =>
 export const pickFilters = ({
   artist,
   style,
+  label,
   decade,
   added,
-}: ListFilters): ListFilters => ({ artist, style, decade, added })
+}: ListFilters): ListFilters => ({ artist, style, label, decade, added })
 
 export const withoutFilter = (
   filters: ListFilters,
@@ -69,6 +82,8 @@ export const activeFilters = (
   const labels: Record<FilterKind, string | undefined> = {
     artist: filters.artist === undefined ? undefined : (artistName ?? 'Artist'),
     style: filters.style,
+    label:
+      filters.label === undefined ? undefined : labelDisplayName(filters.label),
     decade:
       filters.decade === undefined
         ? undefined
@@ -111,13 +126,15 @@ export const addedYear = (dateAdded: string): number =>
   Number(dateAdded.slice(0, 4))
 
 const matches = (record: FilterableRecord, filters: ListFilters) => {
-  const { artists, styles, year } = record.basic_information
+  const { artists, styles, year, labels } = record.basic_information
   return (
     (filters.artist === undefined ||
       creditedArtists(artists).some(
         (artist) => artist.id === filters.artist,
       )) &&
     (filters.style === undefined || styles.includes(filters.style)) &&
+    (filters.label === undefined ||
+      recordLabels(labels).includes(filters.label)) &&
     (filters.decade === undefined || pressingDecade(year) === filters.decade) &&
     (filters.added === undefined ||
       addedYear(record.date_added) === filters.added)

@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { listFilterOptions, searchArtists } from './filter-options'
+import {
+  listFilterOptions,
+  searchArtists,
+  searchLabels,
+} from './filter-options'
 
 const NIRVANA = { id: 125246, name: 'Nirvana' }
 const KORN = { id: 33285, name: 'Korn' }
@@ -12,7 +16,9 @@ const record = ({
   styles = ['Grunge'],
   year = 1991,
   added = 2021,
+  labels,
 }: {
+  labels?: { name: string; catno?: string }[]
   artists?: { id: number; name: string; anv?: string }[]
   styles?: string[]
   year?: number
@@ -20,7 +26,7 @@ const record = ({
 } = {}) => ({
   id: nextId++,
   date_added: `${added}-03-01T10:00:00-08:00`,
-  basic_information: { year, styles, artists },
+  basic_information: { year, styles, artists, labels },
 })
 
 describe('listFilterOptions', () => {
@@ -160,5 +166,74 @@ describe('searchArtists', () => {
     expect(searchArtists(ARTISTS, 'ros').map((a) => a.value)).toEqual([1])
     expect(searchArtists(ARTISTS, 'SLOW').map((a) => a.value)).toEqual([3])
     expect(searchArtists(ARTISTS, 'ビート').map((a) => a.value)).toEqual([2])
+  })
+})
+
+describe('label options', () => {
+  const warp = [
+    { name: 'Warp', catno: 'A' },
+    { name: 'Warp', catno: 'B' },
+  ]
+
+  it('counts each Label once per record, most records first, ties A to Z', () => {
+    const options = listFilterOptions(
+      [
+        record({ labels: warp }),
+        record({ labels: [{ name: 'Warp (2)' }, { name: 'Ninja Tune' }] }),
+        record({ labels: [{ name: 'Ninja Tune' }] }),
+        record({ labels: [{ name: 'Mute' }] }),
+      ],
+      {},
+    ).label
+
+    expect(options).toEqual([
+      { value: 'Ninja Tune', label: 'Ninja Tune', count: 2 },
+      { value: 'Mute', label: 'Mute', count: 1 },
+      { value: 'Warp', label: 'Warp', count: 1 },
+      { value: 'Warp (2)', label: 'Warp', count: 1 },
+    ])
+  })
+
+  it('never offers Not On Label', () => {
+    const options = listFilterOptions(
+      [record({ labels: [{ name: 'Not On Label' }, { name: 'Mute' }] })],
+      {},
+    ).label
+
+    expect(options.map((o) => o.value)).toEqual(['Mute'])
+  })
+
+  it('counts over the list narrowed by the other kinds', () => {
+    const options = listFilterOptions(
+      [
+        record({ labels: warp, styles: ['IDM'] }),
+        record({ labels: warp, styles: ['Grunge'] }),
+      ],
+      { style: 'IDM' },
+    ).label
+
+    expect(options).toEqual([{ value: 'Warp', label: 'Warp', count: 1 }])
+  })
+})
+
+describe('searchLabels', () => {
+  const labels = [
+    { value: 'Warp', label: 'Warp', count: 2 },
+    { value: 'Mute', label: 'Mute', count: 1 },
+  ]
+
+  it('matches the shown name, ignoring case and accents', () => {
+    expect(searchLabels(labels, ' WAR ')).toEqual([labels[0]])
+    expect(searchLabels(labels, '')).toEqual(labels)
+  })
+})
+
+describe('searchLabels by full name', () => {
+  it('finds a Label by its disambiguator', () => {
+    const labels = [
+      { value: 'Warp', label: 'Warp', count: 5 },
+      { value: 'Warp (2)', label: 'Warp', count: 3 },
+    ]
+    expect(searchLabels(labels, 'warp (2)')).toEqual([labels[1]])
   })
 })
