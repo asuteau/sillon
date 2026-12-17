@@ -10,6 +10,7 @@ import { ReadFailed } from '#/shared/components/ReadFailed'
 import { buttonVariants } from '#/shared/components/ui/button'
 import { discogsCollectionUrl } from '#/shared/utils/discogs-urls'
 import { formatPressingDecade } from '#/shared/utils/list-filter'
+import { labelDisplayName } from '#/shared/utils/record-labels'
 
 import { useCollectionScan } from '../hooks/use-collection-scan'
 import type { CollectionScan } from '../hooks/use-collection-scan'
@@ -155,6 +156,17 @@ const ScanFigures = ({ scan, onRetry }: ScanFiguresProps) => {
             count: style.copies,
             label: style.name,
             filter: { style: style.name },
+          }))}
+        />
+      )}
+      {scan.topLabels.length > 0 && (
+        <RankedList
+          title="Top labels"
+          entries={scan.topLabels.map((label) => ({
+            key: label.name,
+            count: label.copies,
+            label: labelDisplayName(label.name),
+            filter: { label: label.name },
           }))}
         />
       )}

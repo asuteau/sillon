@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-// Top artists and Top styles show at most ten entries
+// Top artists, Top styles and Top labels show at most ten entries
 const HELD_ROWS = [100, 84, 72, 63, 56, 50, 45, 41, 37, 34]
 const HELD_COLUMNS = [30, 55, 85, 100, 70, 45, 25]
 
@@ -19,6 +19,7 @@ export const PortraitHeldSections = ({
     <HeldRanking readout={readout} />
     {/* Fades in with the readout, after the same delay */}
     <div aria-hidden className="reading-state">
+      <HeldRanking />
       <HeldRanking />
       <HeldTimeChart />
       <HeldTimeChart />

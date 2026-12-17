@@ -6,6 +6,7 @@ import {
   creditedArtists,
   pressingDecade,
 } from '#/shared/utils/list-filter'
+import { recordLabels } from '#/shared/utils/record-labels'
 
 const TOP_COUNT = 10
 
@@ -47,6 +48,22 @@ export const topStyles = (releases: CollectionRelease[]): TopStyle[] => {
       counts.set(style, (counts.get(style) ?? 0) + 1)
   return [...counts]
     .map(([name, copies]) => ({ name, copies }))
+    .sort(byCopiesThenName)
+    .slice(0, TOP_COUNT)
+}
+
+/** name is the full Discogs name, disambiguator included: it keys the Filter */
+export type TopLabel = { name: string; copies: number }
+
+// A Copy counts once per distinct Label; a single-Copy Label is never top
+export const topLabels = (releases: CollectionRelease[]): TopLabel[] => {
+  const counts = new Map<string, number>()
+  for (const release of uniqueCopies(releases))
+    for (const label of recordLabels(release.basic_information.labels))
+      counts.set(label, (counts.get(label) ?? 0) + 1)
+  return [...counts]
+    .map(([name, copies]) => ({ name, copies }))
+    .filter((label) => label.copies > 1)
     .sort(byCopiesThenName)
     .slice(0, TOP_COUNT)
 }
