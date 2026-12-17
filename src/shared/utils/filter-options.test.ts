@@ -227,3 +227,13 @@ describe('searchLabels', () => {
     expect(searchLabels(labels, '')).toEqual(labels)
   })
 })
+
+describe('searchLabels by full name', () => {
+  it('finds a Label by its disambiguator', () => {
+    const labels = [
+      { value: 'Warp', label: 'Warp', count: 5 },
+      { value: 'Warp (2)', label: 'Warp', count: 3 },
+    ]
+    expect(searchLabels(labels, 'warp (2)')).toEqual([labels[1]])
+  })
+})

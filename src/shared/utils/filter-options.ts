@@ -159,12 +159,15 @@ export const searchArtists = (
   )
 }
 
-// A Label matches by the name shown
+// A Label matches by the name shown or its full Discogs name
 export const searchLabels = (
   labels: FilterOption<string>[],
   query: string,
 ): FilterOption<string>[] => {
   const needle = fold(query.trim())
   if (!needle) return labels
-  return labels.filter((label) => fold(label.label).includes(needle))
+  return labels.filter(
+    (label) =>
+      fold(label.label).includes(needle) || fold(label.value).includes(needle),
+  )
 }
