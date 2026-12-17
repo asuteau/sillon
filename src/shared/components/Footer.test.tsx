@@ -36,6 +36,6 @@ describe('Footer', () => {
   it('clears the mobile BottomNav', () => {
     const { container } = render(<Footer />)
 
-    expect(container.querySelector('footer')?.className).toMatch(/\bpb-24\b/)
+    expect(container.querySelector('footer')?.className).toMatch(/\bpb-20\b/)
   })
 })
