@@ -230,4 +230,43 @@ describe('FilterPickerBody', () => {
 
     expect(values('Style')).toContain('Style 51')
   })
+
+  it('offers searchable Labels, most records first, never Not On Label', () => {
+    const onFiltersChange = vi.fn()
+    const labelled = (...names: string[]) => ({
+      ...record(),
+      basic_information: {
+        ...record().basic_information,
+        labels: names.map((name) => ({ name })),
+      },
+    })
+    render(
+      <FilterPickerBody
+        {...BODY}
+        read={{
+          status: 'read',
+          records: [
+            labelled('Mute', 'Not On Label'),
+            labelled('Warp (2)'),
+            labelled('Warp (2)'),
+          ],
+        }}
+        onFiltersChange={onFiltersChange}
+      />,
+    )
+
+    expect(values('Label')).toEqual(['Warp2', 'Mute1'])
+
+    fireEvent.change(screen.getByLabelText('Search labels'), {
+      target: { value: 'mu' },
+    })
+    expect(values('Label')).toEqual(['Mute1'])
+
+    fireEvent.click(
+      within(section('Label')).getByRole('button', { name: /Mute/ }),
+    )
+    expect(onFiltersChange).toHaveBeenCalledWith(
+      expect.objectContaining({ label: 'Mute' }),
+    )
+  })
 })

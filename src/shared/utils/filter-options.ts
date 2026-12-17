@@ -7,6 +7,7 @@ import {
   pressingDecade,
   withoutFilter,
 } from './list-filter'
+import { labelDisplayName, recordLabels } from './record-labels'
 import type { FilterableRecord, ListFilters } from './list-filter'
 
 // Filter options: the values a Filter picker offers, each with its record count. A
@@ -28,6 +29,8 @@ export type ArtistFilterOption = FilterOption<number> & {
 export type ListFilterOptions = {
   artist: ArtistFilterOption[]
   style: FilterOption<string>[]
+  /** Value: the Discogs name; label: as shown, without its disambiguator */
+  label: FilterOption<string>[]
   decade: FilterOption<number>[]
   added: FilterOption<number>[]
 }
@@ -117,11 +120,22 @@ export const listFilterOptions = (
     addedYear(record.date_added),
   ])
 
+  const labels = tally(narrowed('label'), (record) =>
+    recordLabels(record.basic_information.labels),
+  )
+
   return {
     artist: artistOptions(narrowed('artist'), filters.artist),
     style: withActive(styles, filters.style)
       .map(([value, count]) => ({ value, label: value, count }))
       .sort(byCountThenLabel),
+    label: withActive(labels, filters.label)
+      .map(([value, count]) => ({
+        value,
+        label: labelDisplayName(value),
+        count,
+      }))
+      .sort((a, b) => byCountThenLabel(a, b) || a.value.localeCompare(b.value)),
     decade: yearOptions(decades, filters.decade, formatPressingDecade),
     added: yearOptions(added, filters.added, String),
   }
@@ -143,4 +157,14 @@ export const searchArtists = (
   return artists.filter((artist) =>
     artist.names.some((name) => fold(name).includes(needle)),
   )
+}
+
+// A Label matches by the name shown
+export const searchLabels = (
+  labels: FilterOption<string>[],
+  query: string,
+): FilterOption<string>[] => {
+  const needle = fold(query.trim())
+  if (!needle) return labels
+  return labels.filter((label) => fold(label.label).includes(needle))
 }

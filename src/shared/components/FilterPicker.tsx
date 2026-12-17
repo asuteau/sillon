@@ -24,7 +24,11 @@ import type {
   ReadablePage,
 } from '#/shared/hooks/use-full-list-read'
 import { formatRecords } from '#/shared/utils/format-records'
-import { listFilterOptions, searchArtists } from '#/shared/utils/filter-options'
+import {
+  listFilterOptions,
+  searchArtists,
+  searchLabels,
+} from '#/shared/utils/filter-options'
 import type { FilterOption } from '#/shared/utils/filter-options'
 import { filterRecords, pickFilters } from '#/shared/utils/list-filter'
 import type { ListName } from '#/shared/utils/list-name'
@@ -102,7 +106,7 @@ export const ListFilterPicker = <
   )
 }
 
-// A sheet of four sections of Filter options over a whole list. Picking applies at
+// A sheet of five sections of Filter options over a whole list. Picking applies at
 // once (the list behind updates, the counts narrow); the sheet stays open to
 // combine kinds.
 export const FilterPicker = ({
@@ -125,8 +129,8 @@ export const FilterPicker = ({
         <DrawerHeader className="px-6 text-left">
           <DrawerTitle className="type-display text-2xl">Filter</DrawerTitle>
           <DrawerDescription className="sr-only">
-            Narrow your {body.list} by artist, style, Pressing decade or year
-            added
+            Narrow your {body.list} by artist, style, Label, Pressing decade or
+            year added
           </DrawerDescription>
         </DrawerHeader>
         <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-2">
@@ -196,6 +200,11 @@ export const FilterPickerBody = ({
         values={options.style}
         active={filters.style}
         onPick={pick('style')}
+      />
+      <LabelSection
+        values={options.label}
+        active={filters.label}
+        onPick={pick('label')}
       />
       <FilterSection
         title="Pressing decade"
@@ -320,6 +329,37 @@ const ArtistSection = ({ values, active, onPick }: ArtistSectionProps) => {
           type="search"
           aria-label="Search artists"
           placeholder="Search artists"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      }
+    />
+  )
+}
+
+interface LabelSectionProps {
+  values: FilterOption<string>[]
+  active: string | undefined
+  onPick: (value: string) => void
+}
+
+const LabelSection = ({ values, active, onPick }: LabelSectionProps) => {
+  const [query, setQuery] = useState('')
+
+  return (
+    <FilterSection
+      title="Label"
+      noun="labels"
+      values={searchLabels(values, query)}
+      active={active}
+      onPick={onPick}
+      uncapped={query.trim() !== ''}
+      empty="No label matches"
+      lead={
+        <Input
+          type="search"
+          aria-label="Search labels"
+          placeholder="Search labels"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
