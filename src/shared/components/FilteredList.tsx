@@ -1,14 +1,14 @@
 import type { QueryKey } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { X } from 'lucide-react'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import type { ReactNode } from 'react'
 
 import { ReadFailed } from '#/shared/components/ReadFailed'
 import { ReadingState } from '#/shared/components/ReadingState'
-import { RecordList } from '#/shared/components/RecordList'
 import { Button } from '#/shared/components/ui/button'
 import { Chip, ChipRow } from '#/shared/components/ui/chip'
+import { VirtualRecordList } from '#/shared/components/VirtualRecordList'
 import { useFullListRead } from '#/shared/hooks/use-full-list-read'
 import type {
   FullListRead,
@@ -98,6 +98,15 @@ export const FilteredListView = <TRecord extends ListRecord>({
     () => records && sortRecords(filterRecords(records, filters), listSort),
     [records, filters, listSort],
   )
+  // A new result starts at the top, not wherever the last one was scrolled to
+  const resultKey = JSON.stringify([filters, listSort])
+  const shownKey = useRef(resultKey)
+  useEffect(() => {
+    if (shownKey.current !== resultKey) {
+      shownKey.current = resultKey
+      window.scrollTo({ top: 0 })
+    }
+  }, [resultKey])
   const artistName =
     records && filters.artist !== undefined
       ? filterArtistName(records, filters.artist)
@@ -161,11 +170,12 @@ export const FilteredListView = <TRecord extends ListRecord>({
           </Button>
         </div>
       ) : (
-        <RecordList>
-          {matches.map((record) => (
-            <li key={recordKey(record)}>{renderRecord(record)}</li>
-          ))}
-        </RecordList>
+        <VirtualRecordList
+          key={resultKey}
+          records={matches}
+          recordKey={recordKey}
+          renderRecord={renderRecord}
+        />
       )}
     </>
   )

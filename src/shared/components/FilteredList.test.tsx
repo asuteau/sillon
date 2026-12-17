@@ -90,10 +90,11 @@ const VIEW = {
   ),
 } as const
 
-const rows = () =>
-  within(screen.getByRole('list'))
-    .getAllByRole('button')
-    .map((row) => row.textContent)
+// The virtualized list mounts its rows after layout
+const rows = async () =>
+  (await within(screen.getByRole('list')).findAllByRole('button')).map(
+    (row) => row.textContent,
+  )
 
 describe('FilteredListView', () => {
   it('shows the reading state until every record is read, never partial', () => {
@@ -126,7 +127,7 @@ describe('FilteredListView', () => {
     ).toBeTruthy()
   })
 
-  it('shows the matching records, sorted, with their count', () => {
+  it('shows the matching records, sorted, with their count', async () => {
     render(
       <FilteredListView
         {...VIEW}
@@ -136,7 +137,50 @@ describe('FilteredListView', () => {
     )
 
     expect(screen.getByText('2 records')).toBeTruthy()
-    expect(rows()).toEqual(['Bleach', 'Nevermind'])
+    expect(await rows()).toEqual(['Bleach', 'Nevermind'])
+  })
+
+  it('renders only a window of a long result', async () => {
+    const many = Array.from({ length: 1000 }, (_, i) => record(`Album ${i}`))
+    render(
+      <FilteredListView
+        {...VIEW}
+        read={{ status: 'read', records: many }}
+        filters={{ style: 'Grunge' }}
+      />,
+    )
+
+    expect(screen.getByText('1,000 records')).toBeTruthy()
+    const shown = await rows()
+    expect(shown.length).toBeGreaterThan(5)
+    expect(shown.length).toBeLessThan(40)
+  })
+
+  it('starts a changed or cleared filter back at the top', async () => {
+    const scrollTo = vi.fn()
+    vi.stubGlobal('scrollTo', scrollTo)
+    const many = Array.from({ length: 200 }, (_, i) => record(`Album ${i}`))
+    const read = { status: 'read', records: many } as const
+    const { rerender } = render(
+      <FilteredListView {...VIEW} read={read} filters={{ style: 'Grunge' }} />,
+    )
+    await rows()
+    // The virtualizer scrolls too, always with a behavior key
+    const resets = () =>
+      scrollTo.mock.calls.filter(([options]) => !('behavior' in options)).length
+    expect(resets()).toBe(0)
+
+    rerender(
+      <FilteredListView {...VIEW} read={read} filters={{ decade: 1990 }} />,
+    )
+    expect(resets()).toBe(1)
+    expect((await rows()).length).toBeGreaterThan(5)
+
+    rerender(<FilteredListView {...VIEW} read={read} filters={{}} />)
+    expect(resets()).toBe(2)
+
+    rerender(<FilteredListView {...VIEW} read={read} filters={{}} />)
+    expect(resets()).toBe(2)
   })
 
   it('labels a chip per filter, each removing its own', () => {
