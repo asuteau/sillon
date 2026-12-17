@@ -28,8 +28,13 @@ export const BottomNav = () => {
   const wantlistCount = profile?.wantlistCount
 
   return (
-    <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center sm:hidden">
-      <nav className="flex items-center gap-1 overflow-hidden rounded-full border border-border bg-card/90 px-2 py-1.5 shadow-[0_8px_24px_rgb(0_0_0/0.12)] backdrop-blur-lg">
+    <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center pb-4 sm:hidden">
+      {/* Soft fade so page text doesn't run under the pill */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-background via-background/80 to-transparent"
+      />
+      <nav className="relative flex items-center gap-1 overflow-hidden rounded-full border border-border bg-card/90 px-2 py-1.5 shadow-[0_8px_24px_rgb(0_0_0/0.12)] backdrop-blur-lg">
         {/* Hash-aware, so About (/#liner-notes) isn't also Home */}
         <Link
           to="/"
