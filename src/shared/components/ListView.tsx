@@ -11,9 +11,9 @@ import { GrooveLoader } from '#/shared/components/brand/GrooveLoader'
 import { FilteredList } from '#/shared/components/FilteredList'
 import type { ListRecord } from '#/shared/components/FilteredList'
 import { ListFilterPicker } from '#/shared/components/FilterPicker'
-import { RecordList } from '#/shared/components/RecordList'
 import { SortChips } from '#/shared/components/SortChips'
 import { Button } from '#/shared/components/ui/button'
+import { VirtualRecordList } from '#/shared/components/VirtualRecordList'
 import { useFullListRead } from '#/shared/hooks/use-full-list-read'
 import type {
   FullListSource,
@@ -297,13 +297,12 @@ const RecordRows = <
   return (
     <>
       {heading(true)}
-      <RecordList aria-busy={isSortPending}>
-        {records.map((record) => (
-          <li key={config.source.reader.keyOf(record)}>
-            {renderRecord(record, listSort)}
-          </li>
-        ))}
-      </RecordList>
+      <VirtualRecordList
+        aria-busy={isSortPending}
+        records={records}
+        recordKey={config.source.reader.keyOf}
+        renderRecord={(record) => renderRecord(record, listSort)}
+      />
       {children}
     </>
   )
