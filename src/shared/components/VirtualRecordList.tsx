@@ -63,7 +63,9 @@ export const VirtualRecordList = <TRecord,>({
           aria-posinset={item.index + 1}
           className={cn(
             'absolute top-0 left-0 w-full border-b border-border',
-            item.index === 0 && 'border-t',
+            // Drawn outside the row so the border doesn't shrink its content
+            item.index === 0 &&
+              'before:absolute before:inset-x-0 before:-top-px before:h-px before:bg-border',
           )}
           style={{
             height: item.size,

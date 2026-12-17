@@ -43,6 +43,14 @@ describe('VirtualRecordList', () => {
     expect(items[1].className).toMatch(/border-b/)
   })
 
+  it('draws the top hairline outside the first row, keeping its 72px content', async () => {
+    renderList()
+
+    const items = await screen.findAllByRole('listitem')
+    expect(items[0].className).not.toMatch(/(^|\s)border-t/)
+    expect(items[0].className).toMatch(/before:-top-px/)
+  })
+
   it('sizes the list for every record, mounted or not', async () => {
     renderList()
 
