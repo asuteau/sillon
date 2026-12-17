@@ -8,13 +8,16 @@ export const RandomPickButton = () => {
   const { record, isPicking, isError, pick, close } = useRandomPick()
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="relative">
       <Button variant="lacquer" onClick={pick} disabled={isPicking}>
         {isPicking ? <GrooveLoader size={14} /> : <RandomPickIcon />}
         Pick for me
       </Button>
       {isError && !record && (
-        <p role="alert" className="m-0 text-sm text-foreground">
+        <p
+          role="alert"
+          className="absolute top-full right-0 m-0 mt-1 text-sm whitespace-nowrap text-foreground"
+        >
           Couldn't reach Discogs. Try again.
         </p>
       )}
