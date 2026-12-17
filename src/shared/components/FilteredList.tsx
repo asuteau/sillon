@@ -1,7 +1,7 @@
 import type { QueryKey } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { X } from 'lucide-react'
-import { useEffect, useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import type { ReactNode } from 'react'
 
 import { ReadFailed } from '#/shared/components/ReadFailed'
@@ -9,6 +9,7 @@ import { ReadingState } from '#/shared/components/ReadingState'
 import { Button } from '#/shared/components/ui/button'
 import { Chip, ChipRow } from '#/shared/components/ui/chip'
 import { VirtualRecordList } from '#/shared/components/VirtualRecordList'
+import { useScrollToTopOnChange } from '#/shared/hooks/use-scroll-to-top-on-change'
 import { useFullListRead } from '#/shared/hooks/use-full-list-read'
 import type {
   FullListRead,
@@ -98,15 +99,8 @@ export const FilteredListView = <TRecord extends ListRecord>({
     () => records && sortRecords(filterRecords(records, filters), listSort),
     [records, filters, listSort],
   )
-  // A new result starts at the top, not wherever the last one was scrolled to
   const resultKey = JSON.stringify([filters, listSort])
-  const shownKey = useRef(resultKey)
-  useEffect(() => {
-    if (shownKey.current !== resultKey) {
-      shownKey.current = resultKey
-      window.scrollTo({ top: 0 })
-    }
-  }, [resultKey])
+  useScrollToTopOnChange(resultKey)
   const artistName =
     records && filters.artist !== undefined
       ? filterArtistName(records, filters.artist)
