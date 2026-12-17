@@ -31,10 +31,25 @@ export const VirtualRecordList = <TRecord,>({
   // Where the list starts in the page: the title and filters scroll above it
   const [scrollMargin, setScrollMargin] = useState(0)
 
+  // Content above can change height after mount (chips wrapping, a font
+  // loading, a banner going away): measure again when the page reflows
   useLayoutEffect(() => {
-    const list = listRef.current
-    if (list) {
-      setScrollMargin(list.getBoundingClientRect().top + window.scrollY)
+    const measure = () => {
+      const list = listRef.current
+      if (list) {
+        setScrollMargin(list.getBoundingClientRect().top + window.scrollY)
+      }
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    const observer =
+      typeof ResizeObserver === 'undefined'
+        ? undefined
+        : new ResizeObserver(measure)
+    observer?.observe(document.body)
+    return () => {
+      window.removeEventListener('resize', measure)
+      observer?.disconnect()
     }
   }, [])
 

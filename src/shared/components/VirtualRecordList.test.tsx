@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { act, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { VirtualRecordList } from './VirtualRecordList'
 
@@ -14,6 +14,11 @@ const renderList = (records = RECORDS) =>
       renderRecord={(r) => `Record ${r.id}`}
     />,
   )
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
 
 // jsdom has no layout: its window is 768px tall, so about ten 73px rows show
 describe('VirtualRecordList', () => {
@@ -56,5 +61,28 @@ describe('VirtualRecordList', () => {
 
     const list = (await screen.findAllByRole('listitem'))[0].parentElement
     expect(list?.style.height).toBe(`${1000 * 73}px`)
+  })
+
+  it('follows the list when content above it changes height', async () => {
+    // The list starts 3650px (50 rows) down the page; the window is there too
+    let listTop = 3650
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+      () => new DOMRect(0, listTop - window.scrollY),
+    )
+    vi.stubGlobal('scrollY', 3650)
+    renderList()
+    const first = async () =>
+      (await screen.findAllByRole('listitem'))[0].textContent
+
+    expect(await first()).toBe('Record 1')
+
+    // A banner above disappears: the list now starts 10 rows higher
+    listTop = 3650 - 730
+    act(() => {
+      window.dispatchEvent(new Event('resize'))
+    })
+
+    // Row 11 is at the window top; overscan keeps 6 before it
+    expect(await first()).toBe('Record 5')
   })
 })
