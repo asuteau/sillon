@@ -7,7 +7,7 @@ interface CountBadgeProps {
   animated?: boolean
 }
 
-// Catalogue data → Martian Mono; hidden when there is nothing to count
+// A soft pill beside its label, like shadcn's tab badges. Catalogue data → Martian Mono; hidden when there is nothing to count
 export const CountBadge = ({ count, animated = true }: CountBadgeProps) => {
   const { isHidden, shown, columns, rootRef } = useCountRoll(count, animated)
 
@@ -18,7 +18,7 @@ export const CountBadge = ({ count, animated = true }: CountBadgeProps) => {
       ref={rootRef}
       role="img"
       aria-label={String(shown)}
-      className="min-w-5 bg-foreground px-1.5 font-mono text-[10px] leading-none text-background tabular-nums [font-stretch:87.5%]"
+      className="min-w-5 bg-secondary px-1.5 font-mono text-xs leading-none font-medium text-secondary-foreground tabular-nums [font-stretch:87.5%]"
     >
       <span aria-hidden className="flex">
         {columns.map(({ digit, from }, i) => (
