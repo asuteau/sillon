@@ -34,10 +34,10 @@ describe('mockDiscogsRequest', () => {
 
   it('fails with a not mocked error for unknown endpoints', async () => {
     await expect(
-      mockDiscogsRequest(`${API}/database/search?q=x`, {}, 'a'),
+      mockDiscogsRequest(`${API}/labels/1`, {}, 'a'),
     ).rejects.toThrow(NotMockedError)
     await expect(
-      mockDiscogsRequest(`${API}/database/search?q=x`, {}, 'a'),
+      mockDiscogsRequest(`${API}/labels/1`, {}, 'a'),
     ).rejects.toThrow(/not mocked/i)
   })
 
