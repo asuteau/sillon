@@ -16,6 +16,14 @@ export async function discogsRequest(
   url: string,
   init?: RequestInit,
 ): Promise<Response> {
+  const { isMockMode, currentMockSessionId } =
+    await import('#/services/mock-mode.server')
+  if (isMockMode()) {
+    const { mockDiscogsRequest } =
+      await import('#/services/mock-discogs.server')
+    return mockDiscogsRequest(url, init, await currentMockSessionId())
+  }
+
   const response = await fetch(url, init)
 
   const limit = response.headers.get('X-Discogs-Ratelimit')
