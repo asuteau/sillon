@@ -20,6 +20,7 @@ import type { MockRelease } from './mock-release.server'
 import { DEFAULT_SCENARIO, loadScenario } from './mock-scenarios.server'
 import type { ScenarioOptions } from './mock-scenarios.server'
 import { addWant, listWants, removeWant } from './mock-wantlist.server'
+import { searchRoutes } from './mock-search.server'
 
 export const MOCK_USERNAME = 'mock-user'
 
@@ -299,6 +300,10 @@ const routes: Route[] = [
         ),
       )
     },
+  ),
+
+  ...searchRoutes.map(([method, path, handler]) =>
+    route(method, path, handler),
   ),
 ]
 
