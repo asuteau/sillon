@@ -14,6 +14,10 @@ export type SessionData = {
 
 export const useAppSession = () =>
   useSession<SessionData>({
-    password: process.env.SESSION_SECRET!,
+    password:
+      process.env.SESSION_SECRET ??
+      (process.env.SILLON_MOCK === '1'
+        ? 'sillon-mock-mode-session-secret-not-for-production'
+        : undefined!),
     maxAge: 60 * 60 * 24 * 30, // 30 days
   })
