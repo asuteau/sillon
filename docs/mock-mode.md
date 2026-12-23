@@ -1,0 +1,39 @@
+# Mock mode
+
+Run the app with no Discogs login and no network: `pnpm dev:mock`. Why this shape: ADR 0006.
+
+Sets `SILLON_MOCK=1`. Refused when `NODE_ENV=production`. Discogs and Deezer are replaced by an in-memory implementation (Deezer covers are local generated images). The app starts **logged out**; the landing Login button works and skips OAuth.
+
+## Seam
+
+All Discogs calls go through `discogsRequest` (`services/discogs.server.ts`). In mock mode it dispatches to the in-memory Discogs instead of `fetch`. Never call `fetch` on Discogs directly.
+
+An endpoint without a mock throws "not mocked"; it never reaches the real Discogs. Mock endpoints are added as features need them (first: profile, collection, wantlist).
+
+## Control routes
+
+HTTP only, present only in mock mode. Every driver uses these; none has a private hook.
+
+| Route                                         | Effect                                                    |
+| --------------------------------------------- | --------------------------------------------------------- |
+| `POST /__mock/reset?scenario=<name>&seed=<n>` | Reset the caller's state and load a scenario              |
+| `GET /__mock/state`                           | Dump the caller's store (assert without going via the UI) |
+| `POST /__mock/login`                          | Set the fake session, return its cookie                   |
+
+State is keyed by a mock session id cookie, so parallel browser contexts are isolated. No cookie: the `default` session.
+
+## Scenarios
+
+| Name              | Contents                                                                                                       |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| `default`         | ~30 hand-written Releases: duplicate Copies, a Release with no Master, a Fulfilled want, a CJK title, no cover |
+| `empty`           | New user: empty Collection and Wantlist                                                                        |
+| `large`           | Generated 2,000+ Copies from the seed, for virtualization and pagination                                       |
+| `fulfilled-wants` | Wantlist entries whose exact Release is in the Collection                                                      |
+
+Generated data is deterministic for a given `seed`. Mutations (add/remove Copy, Wantlist) change the store until the next reset or server restart.
+
+## Not yet
+
+- Failure injection (`POST /__mock/fault`: Discogs 429/500, slow). The dispatcher must allow a fault per route.
+- Playwright fixture: a thin client of the routes above.
