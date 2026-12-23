@@ -41,7 +41,7 @@ afterEach(() => {
 describe('mock mode login', () => {
   it('sends the login straight to the callback, without Discogs', async () => {
     const url = await initiateOAuth()
-    expect(url).toMatch(/^http:\/\/localhost:3000\/auth\/callback\?/)
+    expect(url).toMatch(/^\/auth\/callback\?/)
     expect(fetch).not.toHaveBeenCalled()
   })
 

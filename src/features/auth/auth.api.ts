@@ -59,7 +59,7 @@ export const initiateOAuth = createServerFn().handler(async () => {
   const { isMockMode } = await import('#/services/mock-mode.server')
   if (isMockMode()) {
     // No OAuth round trip: land straight on the callback
-    return `${process.env.PUBLIC_URL ?? ''}/auth/callback?oauth_token=mock&oauth_verifier=mock`
+    return '/auth/callback?oauth_token=mock&oauth_verifier=mock'
   }
 
   const { useAppSession } = await import('#/services/session.server')
