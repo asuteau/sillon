@@ -1,15 +1,15 @@
-import { createServerFn } from '@tanstack/react-start'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useMatch } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
 
+import { adjustProfileCount } from '#/features/profile/profile.queries'
+import { patchBarcodeUserData } from '#/features/scan/scan.queries'
 import {
   buildOAuthHeader,
   DISCOGS_API,
   nonce,
   oauthSignature,
 } from '#/shared/utils/discogs-oauth'
-import { adjustProfileCount } from '#/features/profile/profile.queries'
-import { patchBarcodeUserData } from '#/features/scan/scan.queries'
 
 import { addWantToLists, removeWantFromLists } from './wantlist.queries'
 import { WantlistItemSchema } from './wantlist.schema'
