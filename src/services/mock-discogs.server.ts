@@ -19,6 +19,8 @@ import {
 import type { MockRelease } from './mock-release.server'
 import { DEFAULT_SCENARIO, loadScenario } from './mock-scenarios.server'
 import type { ScenarioOptions } from './mock-scenarios.server'
+import { DEFAULT_MOCK_SESSION } from './mock-mode.server'
+import { json, NotMockedError, paginate } from './mock-http.server'
 import { addWant, listWants, removeWant } from './mock-wantlist.server'
 import { searchRoutes } from './mock-search.server'
 
@@ -69,6 +71,19 @@ export const getMockState = (sessionId: string): MockState => {
   return state
 }
 
+/**
+ * Move the `default` session's state under `sessionId` and leave `default`
+ * pristine. A login with no cookie uses it so a driver's earlier cookie-less
+ * reset survives, while later fresh contexts still start from a clean slate.
+ */
+export const adoptDefaultMockState = (sessionId: string): MockState => {
+  const state = sessions.get(DEFAULT_MOCK_SESSION)
+  if (!state) return getMockState(sessionId)
+  sessions.delete(DEFAULT_MOCK_SESSION)
+  sessions.set(sessionId, state)
+  return state
+}
+
 export const resetMockState = (
   sessionId: string,
   scenario?: string,
@@ -77,13 +92,6 @@ export const resetMockState = (
   const state = initialState(scenario, options)
   sessions.set(sessionId, state)
   return state
-}
-
-export class NotMockedError extends Error {
-  constructor(method: string, path: string) {
-    super(`Discogs endpoint not mocked: ${method} ${path}`)
-    this.name = 'NotMockedError'
-  }
 }
 
 interface RouteContext {
@@ -111,32 +119,9 @@ const route = (method: string, path: string, handler: Handler): Route => {
   return { method, pattern: new RegExp(`^${source}$`), paramNames, handler }
 }
 
-export const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  })
-
 const notFound = () => json({ message: 'Resource not found.' }, 404)
 
 const SORT_KEYS = ['added', 'artist', 'title', 'year'] as const
-
-const intParam = (value: string | null, fallback: number) => {
-  const n = Number.parseInt(value ?? '', 10)
-  return Number.isFinite(n) && n > 0 ? n : fallback
-}
-
-// Discogs' own page rules: 404 past the last page, one empty page when empty
-export const paginate = <T>(items: T[], query: URLSearchParams) => {
-  const perPage = Math.min(intParam(query.get('per_page'), 50), 100)
-  const page = intParam(query.get('page'), 1)
-  const pages = Math.max(1, Math.ceil(items.length / perPage))
-  if (page > pages) return null
-  return {
-    items: items.slice((page - 1) * perPage, page * perPage),
-    pagination: { page, pages, items: items.length, per_page: perPage },
-  }
-}
 
 const sortedCollection = (state: MockState, query: URLSearchParams) => {
   const key = SORT_KEYS.find((k) => k === query.get('sort'))

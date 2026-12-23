@@ -35,7 +35,12 @@ const sessionIdOf = (request: Request): string => {
   for (const part of header.split(';')) {
     const [name, ...value] = part.trim().split('=')
     if (name === MOCK_SESSION_COOKIE && value.length > 0) {
-      return decodeURIComponent(value.join('=')) || DEFAULT_MOCK_SESSION
+      const raw = value.join('=')
+      try {
+        return decodeURIComponent(raw) || DEFAULT_MOCK_SESSION
+      } catch {
+        return raw
+      }
     }
   }
   return DEFAULT_MOCK_SESSION

@@ -28,6 +28,8 @@ Outside mock mode the routes answer 404. One splat route file (`routes/[_][_]moc
 
 State is keyed by a mock session id cookie, so parallel browser contexts are isolated. No cookie: the `default` session.
 
+Login rule: with a `sillon-mock-session` cookie, `POST /__mock/login` reuses that id and keeps its state. Without one it mints a new id and adopts the `default` session's state (the `default` session is then pristine again). So a cookie-less driver orders: `POST /__mock/reset?scenario=...`, then `POST /__mock/login` (or the UI Login button); the login sees the reset. With a cookie jar, any order works, reset after login included. Two fresh contexts that never reset stay isolated; run cookie-less reset+login pairs one context at a time.
+
 ## Scenarios
 
 | Name              | Contents                                                                                                       |

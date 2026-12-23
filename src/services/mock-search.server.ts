@@ -4,7 +4,8 @@
  * Wanted Masters come from the live store, so adding a Copy updates the badges.
  *
  * Exports plain route entries; `mock-discogs.server.ts` registers them. Only
- * types are imported from it, so the modules never load each other at runtime.
+ * types are imported from it; shared helpers live in `mock-http.server.ts`,
+ * so the modules never load each other at runtime.
  */
 
 import { stripDisambiguator } from '#/shared/utils/artist-name'

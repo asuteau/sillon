@@ -5,7 +5,7 @@
  * table of `mock-discogs.server.ts`.
  */
 
-import { json } from './mock-discogs.server'
+import { json } from './mock-http.server'
 import type { MockState } from './mock-discogs.server'
 import type { MockRelease } from './mock-release.server'
 
@@ -28,11 +28,6 @@ const toBarcodeResult = (state: MockState, r: MockRelease) => ({
 // Dispatched from the `/database/search` route in mock-search.server.ts
 export const searchByBarcode = (state: MockState, query: URLSearchParams) => {
   const barcode = query.get('barcode')
-  if (!barcode)
-    return json({
-      pagination: { page: 1, pages: 1, items: 0, per_page: 25 },
-      results: [],
-    })
   const results = state.catalog
     .filter((r) => r.barcode === barcode)
     .map((r) => toBarcodeResult(state, r))

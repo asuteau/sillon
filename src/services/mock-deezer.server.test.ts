@@ -42,3 +42,20 @@ describe('mockDeezerCover', () => {
     ).toBeNull()
   })
 })
+
+describe('mockDeezerCover no-cover check', () => {
+  it('needs the artist credit to match too', async () => {
+    const state = getMockState('s')
+    const noCover = state.catalog.find((r) => !r.hasCover)!
+    expect(
+      await mockDeezerCover(
+        [noCover.artists[0]?.name ?? ''],
+        noCover.title,
+        's',
+      ),
+    ).toBeNull()
+    expect(
+      await mockDeezerCover(['Someone Else Entirely'], noCover.title, 's'),
+    ).toMatch(/^data:image\/svg\+xml/)
+  })
+})
