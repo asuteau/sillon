@@ -19,6 +19,7 @@ import {
 import type { MockRelease } from './mock-release.server'
 import { DEFAULT_SCENARIO, loadScenario } from './mock-scenarios.server'
 import type { ScenarioOptions } from './mock-scenarios.server'
+import { addWant, listWants, removeWant } from './mock-wantlist.server'
 
 export const MOCK_USERNAME = 'mock-user'
 
@@ -125,7 +126,7 @@ const intParam = (value: string | null, fallback: number) => {
 }
 
 // Discogs' own page rules: 404 past the last page, one empty page when empty
-const paginate = <T>(items: T[], query: URLSearchParams) => {
+export const paginate = <T>(items: T[], query: URLSearchParams) => {
   const perPage = Math.min(intParam(query.get('per_page'), 50), 100)
   const page = intParam(query.get('page'), 1)
   const pages = Math.max(1, Math.ceil(items.length / perPage))
@@ -250,6 +251,17 @@ const routes: Route[] = [
       maximum: money(currency, total * 1.7),
     })
   }),
+
+  // Wantlist (handlers in mock-wantlist.server.ts)
+  route('GET', '/users/:username/wants', ({ state, query }) =>
+    listWants(state, query),
+  ),
+  route('PUT', '/users/:username/wants/:releaseId', ({ state, params }) =>
+    addWant(state, params.releaseId),
+  ),
+  route('DELETE', '/users/:username/wants/:releaseId', ({ state, params }) =>
+    removeWant(state, params.releaseId),
+  ),
 
   route('GET', '/releases/:releaseId', ({ state, params }) => {
     const release = findRelease(state, params.releaseId)
