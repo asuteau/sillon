@@ -26,18 +26,18 @@ describe('mockDiscogsRequest', () => {
     expect(res.ok).toBe(true)
     expect(await res.json()).toMatchObject({
       username: MOCK_USERNAME,
-      num_collection: 0,
-      num_wantlist: 0,
+      num_collection: getMockState('a').collection.length,
+      num_wantlist: getMockState('a').wantlist.length,
       curr_abbr: 'EUR',
     })
   })
 
   it('fails with a not mocked error for unknown endpoints', async () => {
     await expect(
-      mockDiscogsRequest(`${API}/marketplace/price_suggestions/1`, {}, 'a'),
+      mockDiscogsRequest(`${API}/database/search?q=x`, {}, 'a'),
     ).rejects.toThrow(NotMockedError)
     await expect(
-      mockDiscogsRequest(`${API}/marketplace/price_suggestions/1`, {}, 'a'),
+      mockDiscogsRequest(`${API}/database/search?q=x`, {}, 'a'),
     ).rejects.toThrow(/not mocked/i)
   })
 
