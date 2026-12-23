@@ -12,6 +12,7 @@ import { stripDisambiguator } from '#/shared/utils/artist-name'
 import { artistsOf, coverOf, creditOf, mastersOf } from './mock-masters.server'
 import type { MockMaster } from './mock-masters.server'
 import type { MockState } from './mock-discogs.server'
+import { searchByBarcode } from './mock-scan.server'
 import { mockCoverDataUri } from './mock-cover.server'
 import type { MockRelease } from './mock-release.server'
 
@@ -128,6 +129,8 @@ const searchArtists = ({ state, query }: SearchContext): Response => {
 }
 
 const database = (ctx: SearchContext): Response => {
+  // Scan a Stack's lookup (mock-scan.server.ts)
+  if (ctx.query.get('barcode')) return searchByBarcode(ctx.state, ctx.query)
   const type = ctx.query.get('type')
   if (type === 'master') return searchMasters(ctx)
   if (type === 'artist') return searchArtists(ctx)

@@ -24,6 +24,7 @@ interface Spec {
   formats?: MockRelease['formats']
   anv?: string
   cover?: boolean
+  barcode?: string
 }
 
 const release = (s: Spec): MockRelease => ({
@@ -37,12 +38,20 @@ const release = (s: Spec): MockRelease => ({
   formats: s.formats ?? LP,
   labels: [{ name: s.label, catno: s.catno }],
   hasCover: s.cover ?? true,
+  barcode: s.barcode,
 })
+
+// Scannable barcodes. Owned: also matches the reissue 1031, so a scan has two
+// matches. Not in the Collection nor the Wantlist: 1032. Unknown: matches nothing (not found)
+export const BARCODE_OWNED = '5099902761428'
+export const BARCODE_NOT_IN_COLLECTION = '0602537123456'
+export const BARCODE_UNKNOWN = '0000000000000'
 
 // Hand-written, stable ids: a driver can name a Release across resets
 export const defaultReleases: MockRelease[] = [
   release({
     id: 1001,
+    barcode: BARCODE_OWNED,
     master: 2001,
     artist: 'Talk Talk',
     artistId: 3001,
@@ -414,6 +423,7 @@ export const defaultReleases: MockRelease[] = [
   // Another pressing of 1001 (same Master): the want is not fulfilled by it
   release({
     id: 1031,
+    barcode: BARCODE_OWNED,
     master: 2001,
     artist: 'Talk Talk',
     artistId: 3001,
@@ -422,6 +432,19 @@ export const defaultReleases: MockRelease[] = [
     styles: ['Art Rock', 'Post Rock'],
     label: 'Parlophone',
     catno: '50999 6 42307 1 9',
+  }),
+  // Neither owned nor wanted: a fresh scan to add
+  release({
+    id: 1032,
+    master: 2032,
+    artist: 'Mark Hollis',
+    artistId: 3028,
+    title: 'Mark Hollis',
+    year: 1998,
+    styles: ['Art Rock'],
+    label: 'Polydor',
+    catno: '559 392-1',
+    barcode: BARCODE_NOT_IN_COLLECTION,
   }),
 ]
 
