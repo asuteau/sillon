@@ -18,11 +18,13 @@ Scenarios live in `services/mock-scenarios.server.ts` (registry) and `mock-scena
 
 HTTP only, present only in mock mode. Every driver uses these; none has a private hook.
 
-| Route                                         | Effect                                                    |
-| --------------------------------------------- | --------------------------------------------------------- |
-| `POST /__mock/reset?scenario=<name>&seed=<n>` | Reset the caller's state and load a scenario              |
-| `GET /__mock/state`                           | Dump the caller's store (assert without going via the UI) |
-| `POST /__mock/login`                          | Set the fake session, return its cookie                   |
+| Route                                                  | Effect                                                                                                                                        |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /__mock/reset?scenario=<name>&seed=<n>&size=<n>` | Reset the caller's state and load a scenario; returns `{ scenario, sessionId, collection, wantlist }` (400 on unknown scenario or bad number) |
+| `GET /__mock/state`                                    | Dump the caller's store (assert without going via the UI)                                                                                     |
+| `POST /__mock/login`                                   | Set the fake session cookies (Set-Cookie), return `{ sessionId }`                                                                             |
+
+Outside mock mode the routes answer 404. One splat route file (`routes/[_][_]mock.$.ts`) delegates to `services/mock-control.server.ts`.
 
 State is keyed by a mock session id cookie, so parallel browser contexts are isolated. No cookie: the `default` session.
 
@@ -35,7 +37,7 @@ State is keyed by a mock session id cookie, so parallel browser contexts are iso
 | `large`           | Generated 2,000+ Copies from the seed, for virtualization and pagination                                       |
 | `fulfilled-wants` | Wantlist entries whose exact Release is in the Collection                                                      |
 
-Generated data is deterministic for a given `seed`. Mutations (add/remove Copy, Wantlist) change the store until the next reset or server restart.
+Generated data is deterministic for a given `seed` (default 1). `size` sets the number of Copies of `large` (default 2,100, about 21 pages of 100; the Wantlist is a quarter of that). Hand-written scenarios ignore `seed` and `size`. Mutations (add/remove Copy, Wantlist) change the store until the next reset or server restart.
 
 ## Not yet
 
