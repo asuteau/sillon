@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
+  adoptDefaultMockState,
   getMockState,
   mockDiscogsRequest,
   MOCK_USERNAME,
-  NotMockedError,
   resetMockState,
 } from './mock-discogs.server'
+import { NotMockedError } from './mock-http.server'
 
 const API = 'https://api.discogs.com'
 
@@ -58,5 +59,14 @@ describe('mockDiscogsRequest', () => {
     expect(getMockState('b').user.currency).toBe('EUR')
     resetMockState('a')
     expect(getMockState('a').user.currency).toBe('EUR')
+  })
+})
+
+describe('adoptDefaultMockState', () => {
+  it('moves the default session state to the new id, default stays pristine', () => {
+    resetMockState('default', 'empty')
+    adoptDefaultMockState('ctx-a')
+    expect(getMockState('ctx-a').collection).toEqual([])
+    expect(getMockState('default').collection.length).toBeGreaterThan(0)
   })
 })

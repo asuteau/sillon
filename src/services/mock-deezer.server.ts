@@ -1,3 +1,5 @@
+import { stripDisambiguator } from '#/shared/utils/artist-name'
+
 import { mockCoverDataUri } from './mock-cover.server'
 import { getMockState } from './mock-discogs.server'
 
@@ -12,7 +14,17 @@ export const mockDeezerCover = async (
   sessionId: string,
 ): Promise<string | null> => {
   const noCover = getMockState(sessionId).catalog.some(
-    (r) => !r.hasCover && r.title === title,
+    (r) =>
+      !r.hasCover &&
+      r.title === title &&
+      (credits.length === 0 ||
+        r.artists.some(
+          (a) =>
+            credits.includes(a.name) ||
+            credits
+              .map(stripDisambiguator)
+              .includes(stripDisambiguator(a.name)),
+        )),
   )
   if (noCover) return null
   return mockCoverDataUri(credits[0] ?? '', title)

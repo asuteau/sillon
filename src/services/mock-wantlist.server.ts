@@ -10,7 +10,7 @@ import {
   sortRecords,
 } from '#/shared/utils/list-sort'
 
-import { json, paginate } from './mock-discogs.server'
+import { json, paginate } from './mock-http.server'
 import type { MockState } from './mock-discogs.server'
 import { toWantlistItem } from './mock-release.server'
 

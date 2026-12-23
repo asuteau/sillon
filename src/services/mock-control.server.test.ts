@@ -127,3 +127,13 @@ describe('POST /__mock/login', () => {
     expect(res.headers.getSetCookie()).toEqual(['a=b; Path=/'])
   })
 })
+
+describe('malformed mock session cookie', () => {
+  it('does not throw on a bad percent-escape', async () => {
+    const res = await handleMockControl(
+      req('/__mock/state', 'GET', 'sillon-mock-session=%E0%A4%A'),
+      deps,
+    )
+    expect(res.status).toBe(200)
+  })
+})
