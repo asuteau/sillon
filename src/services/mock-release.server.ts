@@ -20,6 +20,8 @@ export interface MockRelease {
     text?: string
   }[]
   labels: { name: string; catno: string }[]
+  /** What a scan of this Release's barcode reads; a Release may share one */
+  barcode?: string
   /** False: Discogs has no image and Deezer finds none */
   hasCover: boolean
 }

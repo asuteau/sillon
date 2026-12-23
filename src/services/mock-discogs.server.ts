@@ -18,6 +18,7 @@ import {
 } from './mock-release.server'
 import type { MockRelease } from './mock-release.server'
 import { DEFAULT_SCENARIO, loadScenario } from './mock-scenarios.server'
+import { searchDatabase } from './mock-scan.server'
 import { addWant, listWants, removeWant } from './mock-wantlist.server'
 
 export const MOCK_USERNAME = 'mock-user'
@@ -256,6 +257,11 @@ const routes: Route[] = [
   ),
   route('DELETE', '/users/:username/wants/:releaseId', ({ state, params }) =>
     removeWant(state, params.releaseId),
+  ),
+
+  // Barcode lookup (handler in mock-scan.server.ts)
+  route('GET', '/database/search', ({ state, query }) =>
+    searchDatabase(state, query),
   ),
 
   route('GET', '/releases/:releaseId', ({ state, params }) => {
