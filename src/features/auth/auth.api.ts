@@ -56,6 +56,12 @@ function parseCountry(location: string | undefined): string | null {
 }
 
 export const initiateOAuth = createServerFn().handler(async () => {
+  const { isMockMode } = await import('#/services/mock-mode.server')
+  if (isMockMode()) {
+    // No OAuth round trip: land straight on the callback
+    return '/auth/callback?oauth_token=mock&oauth_verifier=mock'
+  }
+
   const { useAppSession } = await import('#/services/session.server')
   const consumerKey = process.env.DISCOGS_CONSUMER_KEY!
   const consumerSecret = process.env.DISCOGS_CONSUMER_SECRET!
@@ -98,6 +104,13 @@ export const handleOAuthCallback = createServerFn()
   )
   .handler(async ({ data }) => {
     const { useAppSession } = await import('#/services/session.server')
+    const { isMockMode } = await import('#/services/mock-mode.server')
+    if (isMockMode()) {
+      const { loginMockUser } = await import('#/services/mock-login.server')
+      await loginMockUser(await useAppSession())
+      throw redirect({ to: '/' })
+    }
+
     const consumerKey = process.env.DISCOGS_CONSUMER_KEY!
     const consumerSecret = process.env.DISCOGS_CONSUMER_SECRET!
 

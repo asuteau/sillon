@@ -1,15 +1,15 @@
-import { createServerFn } from '@tanstack/react-start'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useMatch } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
 
+import { adjustProfileCount } from '#/features/profile/profile.queries'
+import { patchBarcodeUserData } from '#/features/scan/scan.queries'
 import {
   buildOAuthHeader,
   DISCOGS_API,
   nonce,
   oauthSignature,
 } from '#/shared/utils/discogs-oauth'
-import { adjustProfileCount } from '#/features/profile/profile.queries'
-import { patchBarcodeUserData } from '#/features/scan/scan.queries'
 
 import { addWantToLists, removeWantFromLists } from './wantlist.queries'
 import { WantlistItemSchema } from './wantlist.schema'
@@ -19,6 +19,7 @@ export const addToWantlist = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const { useAppSession } = await import('#/services/session.server')
     const session = await useAppSession()
+    const { discogsRequest } = await import('#/services/discogs.server')
 
     const { accessToken, accessTokenSecret, discogsUsername } = session.data
     if (!accessToken || !accessTokenSecret || !discogsUsername) {
@@ -30,7 +31,7 @@ export const addToWantlist = createServerFn({ method: 'POST' })
 
     const url = `${DISCOGS_API}/users/${discogsUsername}/wants/${data.releaseId}`
 
-    const response = await fetch(url, {
+    const response = await discogsRequest(url, {
       method: 'PUT',
       headers: {
         Authorization: buildOAuthHeader({
@@ -58,6 +59,7 @@ export const removeFromWantlist = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const { useAppSession } = await import('#/services/session.server')
     const session = await useAppSession()
+    const { discogsRequest } = await import('#/services/discogs.server')
 
     const { accessToken, accessTokenSecret, discogsUsername } = session.data
     if (!accessToken || !accessTokenSecret || !discogsUsername) {
@@ -69,7 +71,7 @@ export const removeFromWantlist = createServerFn({ method: 'POST' })
 
     const url = `${DISCOGS_API}/users/${discogsUsername}/wants/${data.releaseId}`
 
-    const response = await fetch(url, {
+    const response = await discogsRequest(url, {
       method: 'DELETE',
       headers: {
         Authorization: buildOAuthHeader({

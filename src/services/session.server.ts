@@ -1,5 +1,7 @@
 import { useSession } from '@tanstack/react-start/server'
 
+import { isMockMode } from './mock-mode.server'
+
 export type SessionData = {
   requestToken?: string
   requestTokenSecret?: string
@@ -14,6 +16,10 @@ export type SessionData = {
 
 export const useAppSession = () =>
   useSession<SessionData>({
-    password: process.env.SESSION_SECRET!,
+    password:
+      process.env.SESSION_SECRET ??
+      (isMockMode()
+        ? 'sillon-mock-mode-session-secret-not-for-production'
+        : undefined!),
     maxAge: 60 * 60 * 24 * 30, // 30 days
   })

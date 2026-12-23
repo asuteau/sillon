@@ -42,6 +42,7 @@ Imports use `#/` for `src/`.
 - `docs/design-system.md` — read before touching UI, motion or user-facing copy
 - `CONTEXT.md` — read when naming a domain concept
 - `docs/adr/` — read before changing dependencies, caching or money-related behaviour
+- `docs/mock-mode.md` — read before verifying a feature locally (`pnpm dev:mock`, no Discogs login)
 
 ## Agent skills
 

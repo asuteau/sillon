@@ -10,6 +10,7 @@
   },
   "scripts": {
     "dev": "vite dev --port 3000",
+    "dev:mock": "SILLON_MOCK=1 vite dev --port 3000",
     "design-system": "vite --config vite.design-system.config.ts",
     "build": "vite build",
     "preview": "vite preview",
