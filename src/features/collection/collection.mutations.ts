@@ -24,6 +24,7 @@ export const addToCollection = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const { useAppSession } = await import('#/services/session.server')
     const session = await useAppSession()
+    const { discogsRequest } = await import('#/services/discogs.server')
 
     const { accessToken, accessTokenSecret, discogsUsername } = session.data
     if (!accessToken || !accessTokenSecret || !discogsUsername) {
@@ -35,7 +36,7 @@ export const addToCollection = createServerFn({ method: 'POST' })
 
     const url = `${DISCOGS_API}/users/${discogsUsername}/collection/folders/1/releases/${data.releaseId}`
 
-    const response = await fetch(url, {
+    const response = await discogsRequest(url, {
       method: 'POST',
       headers: {
         Authorization: buildOAuthHeader({
@@ -70,6 +71,7 @@ export const removeFromCollection = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const { useAppSession } = await import('#/services/session.server')
     const session = await useAppSession()
+    const { discogsRequest } = await import('#/services/discogs.server')
 
     const { accessToken, accessTokenSecret, discogsUsername } = session.data
     if (!accessToken || !accessTokenSecret || !discogsUsername) {
@@ -94,7 +96,7 @@ export const removeFromCollection = createServerFn({ method: 'POST' })
     }
 
     async function resolveFirstCopy() {
-      const instancesRes = await fetch(
+      const instancesRes = await discogsRequest(
         `${DISCOGS_API}/users/${discogsUsername}/collection/releases/${data.releaseId}`,
         { headers: makeHeaders() },
       )
@@ -112,7 +114,7 @@ export const removeFromCollection = createServerFn({ method: 'POST' })
 
     const { instanceId, folderId } = data.copy ?? (await resolveFirstCopy())
 
-    const deleteRes = await fetch(
+    const deleteRes = await discogsRequest(
       `${DISCOGS_API}/users/${discogsUsername}/collection/folders/${folderId}/releases/${data.releaseId}/instances/${instanceId}`,
       { method: 'DELETE', headers: makeHeaders() },
     )
