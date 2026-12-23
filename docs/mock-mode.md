@@ -8,7 +8,7 @@ Sets `SILLON_MOCK=1`. Refused when `NODE_ENV=production`. Discogs and Deezer are
 
 All Discogs calls go through `discogsRequest` (`services/discogs.server.ts`). In mock mode it dispatches to the in-memory Discogs instead of `fetch`. Never call `fetch` on Discogs directly.
 
-An endpoint without a mock throws "not mocked"; it never reaches the real Discogs. Mock endpoints are added as features need them. Mocked so far: profile, Collection (list with sort and paging, Copies of a Release, add and remove a Copy, value), Release detail, marketplace stats and price suggestions. Wantlist is seeded in the store; its endpoints come next.
+An endpoint without a mock throws "not mocked"; it never reaches the real Discogs. Mock endpoints are added as features need them. Mocked so far: profile, Collection (list with sort and paging, Copies of a Release, add and remove a Copy, value), Release detail, marketplace stats and price suggestions, Wantlist (list with sort and paging, add, remove). Profile counts follow the store.
 
 Deezer: `getDeezerCover` returns a deterministic local SVG cover in mock mode (`services/mock-deezer.server.ts`), or null for a Release seeded without cover. The real matching code is untouched.
 
