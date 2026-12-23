@@ -8,7 +8,6 @@ import {
   getMockState,
   mockDiscogsRequest,
   MOCK_USERNAME,
-  NotMockedError,
   resetMockState,
 } from './mock-discogs.server'
 import {
@@ -55,12 +54,6 @@ describe('barcode lookup', () => {
 
   it('returns no results for an unknown barcode', async () => {
     expect(await lookup(BARCODE_UNKNOWN)).toEqual([])
-  })
-
-  it('leaves other searches not mocked', async () => {
-    await expect(call(`${API}/database/search?q=x`)).rejects.toThrow(
-      NotMockedError,
-    )
   })
 
   it('flags user data from the live store after an add', async () => {

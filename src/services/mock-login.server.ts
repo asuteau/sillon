@@ -8,7 +8,7 @@ import type { SessionData } from './session.server'
  */
 export const loginMockUser = async (session: {
   update: (data: SessionData) => Promise<unknown>
-}) => {
+}): Promise<string> => {
   const { setCookie } = await import('@tanstack/react-start/server')
   const sessionId = crypto.randomUUID()
   const state = getMockState(sessionId)
@@ -27,4 +27,5 @@ export const loginMockUser = async (session: {
     currency: state.user.currency,
     country: 'FR',
   })
+  return sessionId
 }

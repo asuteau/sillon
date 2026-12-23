@@ -5,7 +5,7 @@
  * table of `mock-discogs.server.ts`.
  */
 
-import { json, NotMockedError } from './mock-discogs.server'
+import { json } from './mock-discogs.server'
 import type { MockState } from './mock-discogs.server'
 import type { MockRelease } from './mock-release.server'
 
@@ -25,10 +25,14 @@ const toBarcodeResult = (state: MockState, r: MockRelease) => ({
   },
 })
 
-// Only barcode searches are mocked; other searches stay "not mocked"
-export const searchDatabase = (state: MockState, query: URLSearchParams) => {
+// Dispatched from the `/database/search` route in mock-search.server.ts
+export const searchByBarcode = (state: MockState, query: URLSearchParams) => {
   const barcode = query.get('barcode')
-  if (!barcode) throw new NotMockedError('GET', '/database/search')
+  if (!barcode)
+    return json({
+      pagination: { page: 1, pages: 1, items: 0, per_page: 25 },
+      results: [],
+    })
   const results = state.catalog
     .filter((r) => r.barcode === barcode)
     .map((r) => toBarcodeResult(state, r))

@@ -8,7 +8,7 @@ Sets `SILLON_MOCK=1`. Refused when `NODE_ENV=production`. Discogs and Deezer are
 
 All Discogs calls go through `discogsRequest` (`services/discogs.server.ts`). In mock mode it dispatches to the in-memory Discogs instead of `fetch`. Never call `fetch` on Discogs directly.
 
-An endpoint without a mock throws "not mocked"; it never reaches the real Discogs. Mock endpoints are added as features need them. Mocked so far: profile, Collection (list with sort and paging, Copies of a Release, add and remove a Copy, value), Release detail, marketplace stats and price suggestions, Wantlist (list with sort and paging, add, remove), barcode lookup (`GET /database/search?barcode=`, other searches stay unmocked). Profile counts follow the store.
+An endpoint without a mock throws "not mocked"; it never reaches the real Discogs. Mock endpoints are added as features need them. Mocked so far: profile, Collection (list with sort and paging, Copies of a Release, add and remove a Copy, value), Release detail, marketplace stats and price suggestions, Wantlist (list with sort and paging, add, remove), Master and artist search (`/database/search` with `type=master|artist`), Master detail and pressings, artist detail. Profile counts follow the store. Owned/Wanted Master badges follow the live store; Masters nobody owns (compilation, live, EP, unofficial, a homonym, a collaboration) exercise the Discography rules. Barcode lookup for Scan a Stack (`/database/search?barcode=`; the default scenario has an owned, an unowned and an unmatched barcode).
 
 Deezer: `getDeezerCover` returns a deterministic local SVG cover in mock mode (`services/mock-deezer.server.ts`), or null for a Release seeded without cover. The real matching code is untouched.
 
@@ -18,11 +18,13 @@ Scenarios live in `services/mock-scenarios.server.ts` (registry) and `mock-scena
 
 HTTP only, present only in mock mode. Every driver uses these; none has a private hook.
 
-| Route                                         | Effect                                                    |
-| --------------------------------------------- | --------------------------------------------------------- |
-| `POST /__mock/reset?scenario=<name>&seed=<n>` | Reset the caller's state and load a scenario              |
-| `GET /__mock/state`                           | Dump the caller's store (assert without going via the UI) |
-| `POST /__mock/login`                          | Set the fake session, return its cookie                   |
+| Route                                                  | Effect                                                                                                                                        |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /__mock/reset?scenario=<name>&seed=<n>&size=<n>` | Reset the caller's state and load a scenario; returns `{ scenario, sessionId, collection, wantlist }` (400 on unknown scenario or bad number) |
+| `GET /__mock/state`                                    | Dump the caller's store (assert without going via the UI)                                                                                     |
+| `POST /__mock/login`                                   | Set the fake session cookies (Set-Cookie), return `{ sessionId }`                                                                             |
+
+Outside mock mode the routes answer 404. One splat route file (`routes/[_][_]mock.$.ts`) delegates to `services/mock-control.server.ts`.
 
 State is keyed by a mock session id cookie, so parallel browser contexts are isolated. No cookie: the `default` session.
 
@@ -35,7 +37,7 @@ State is keyed by a mock session id cookie, so parallel browser contexts are iso
 | `large`           | Generated 2,000+ Copies from the seed, for virtualization and pagination                                       |
 | `fulfilled-wants` | Wantlist entries whose exact Release is in the Collection                                                      |
 
-Generated data is deterministic for a given `seed`. Mutations (add/remove Copy, Wantlist) change the store until the next reset or server restart.
+Generated data is deterministic for a given `seed` (default 1). `size` sets the number of Copies of `large` (default 2,100, about 21 pages of 100; the Wantlist is a quarter of that). Hand-written scenarios ignore `seed` and `size`. Mutations (add/remove Copy, Wantlist) change the store until the next reset or server restart.
 
 ## Not yet
 
