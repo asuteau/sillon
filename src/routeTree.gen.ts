@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as OfflineRouteImport } from './routes/offline'
+import { Route as _mockSplatRouteImport } from './routes/[_][_]mock.$'
 import { Route as AuthenticatedCollectionRouteImport } from './routes/_authenticated/collection'
 import { Route as AuthenticatedPortraitRouteImport } from './routes/_authenticated/portrait'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
@@ -44,6 +45,11 @@ const LegalRoute = LegalRouteImport.update({
 const OfflineRoute = OfflineRouteImport.update({
   id: '/offline',
   path: '/offline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const _mockSplatRoute = _mockSplatRouteImport.update({
+  id: '/__mock/$',
+  path: '/__mock/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedCollectionRoute = AuthenticatedCollectionRouteImport.update({
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/legal': typeof LegalRoute
   '/offline': typeof OfflineRoute
+  '/__mock/$': typeof _mockSplatRoute
   '/collection': typeof AuthenticatedCollectionRoute
   '/portrait': typeof AuthenticatedPortraitRoute
   '/search': typeof AuthenticatedSearchRoute
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/legal': typeof LegalRoute
   '/offline': typeof OfflineRoute
+  '/__mock/$': typeof _mockSplatRoute
   '/collection': typeof AuthenticatedCollectionRoute
   '/portrait': typeof AuthenticatedPortraitRoute
   '/search': typeof AuthenticatedSearchRoute
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/legal': typeof LegalRoute
   '/offline': typeof OfflineRoute
+  '/__mock/$': typeof _mockSplatRoute
   '/_authenticated/collection': typeof AuthenticatedCollectionRoute
   '/_authenticated/portrait': typeof AuthenticatedPortraitRoute
   '/_authenticated/search': typeof AuthenticatedSearchRoute
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/legal'
     | '/offline'
+    | '/__mock/$'
     | '/collection'
     | '/portrait'
     | '/search'
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/legal'
     | '/offline'
+    | '/__mock/$'
     | '/collection'
     | '/portrait'
     | '/search'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/legal'
     | '/offline'
+    | '/__mock/$'
     | '/_authenticated/collection'
     | '/_authenticated/portrait'
     | '/_authenticated/search'
@@ -172,6 +184,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   LegalRoute: typeof LegalRoute
   OfflineRoute: typeof OfflineRoute
+  _mockSplatRoute: typeof _mockSplatRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthLoginRoute: typeof AuthLoginRoute
   AuthLogoutRoute: typeof AuthLogoutRoute
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       path: '/offline'
       fullPath: '/offline'
       preLoaderRoute: typeof OfflineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/__mock/$': {
+      id: '/__mock/$'
+      path: '/__mock/$'
+      fullPath: '/__mock/$'
+      preLoaderRoute: typeof _mockSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/collection': {
@@ -290,6 +310,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   LegalRoute: LegalRoute,
   OfflineRoute: OfflineRoute,
+  _mockSplatRoute: _mockSplatRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthLoginRoute: AuthLoginRoute,
   AuthLogoutRoute: AuthLogoutRoute,

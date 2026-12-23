@@ -18,6 +18,7 @@ import {
 } from './mock-release.server'
 import type { MockRelease } from './mock-release.server'
 import { DEFAULT_SCENARIO, loadScenario } from './mock-scenarios.server'
+import type { ScenarioOptions } from './mock-scenarios.server'
 import { addWant, listWants, removeWant } from './mock-wantlist.server'
 
 export const MOCK_USERNAME = 'mock-user'
@@ -31,8 +32,11 @@ export interface MockState {
   nextInstanceId: number
 }
 
-const initialState = (scenarioName: string = DEFAULT_SCENARIO): MockState => {
-  const scenario = loadScenario(scenarioName)
+const initialState = (
+  scenarioName: string = DEFAULT_SCENARIO,
+  options?: ScenarioOptions,
+): MockState => {
+  const scenario = loadScenario(scenarioName, options)
   const byId = new Map(scenario.releases.map((r) => [r.id, r]))
   const known = (id: number): MockRelease => {
     const found = byId.get(id)
@@ -67,8 +71,9 @@ export const getMockState = (sessionId: string): MockState => {
 export const resetMockState = (
   sessionId: string,
   scenario?: string,
+  options?: ScenarioOptions,
 ): MockState => {
-  const state = initialState(scenario)
+  const state = initialState(scenario, options)
   sessions.set(sessionId, state)
   return state
 }
